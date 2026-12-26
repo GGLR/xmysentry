@@ -32,3 +32,5 @@ dialog{background:var(--bg);color:var(--text);border:1px solid var(--line);width
 [hidden]{display:none!important}
 
 .topbar-right{flex-wrap:wrap}
+
+.snapshot-meta{display:flex;flex-direction:column;gap:1px;align-items:flex-start;min-width:0}.snapshot-schedule{font-size:10px;color:var(--faint);line-height:1.35}

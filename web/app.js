@@ -132,12 +132,30 @@ async function load(){
  if(!a.ok||!b.ok)throw Error('Snapshot request failed');const [next,dir]=await Promise.all([a.json(),b.json()]);if(!Array.isArray(next.records)||!Array.isArray(next.health)||!Array.isArray(dir))throw Error('Invalid snapshot format');
  data=next;sources=dir;ready=true;const old=$('publisher').value;const select=$('publisher');select.replaceChildren();const all=E('option','','All publishers');all.value='';select.append(all);for(const publisher of unique(data.records.map(r=>r.source)).sort()){const o=E('option','',publisher);o.value=publisher;select.append(o)}select.value=[...select.options].some(o=>o.value===old)?old:'';
  $('snapshot-badge').replaceChildren(E('span','dot'),E('span','','Snapshot: '+stamp(data.updated_at)));
+  updateSchedule();
  const checks=getSourceRows(sources,data.health);const successful=checks.filter(h=>h.status==='OK').length;
  $('side-health').replaceChildren(E('div','legend-item','',''),E('strong','',num(successful)+' / '+num(sources.length)+' sources OK'),E('div','news-meta','Last refresh: '+stamp(data.updated_at)));$('side-health').firstChild.append(E('span','dot'),E('span','','Source coverage'));
  render();
  }catch(e){$('status').append(notice('Unable to reload the published snapshot. '+(ready?'The previously loaded records remain visible.':'Try Reload data again.'),'error'));if(!ready)page.replaceChildren(E('div','empty-state','Snapshot not available.'))}
  finally{$('reload').disabled=false}
 }
+function nextScheduledRun(){
+  const now=new Date();
+  const start=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours(),0,0,0);
+  for(let i=0;i<48;i++){
+    const t=new Date(start+i*3600000);
+    if(t.getUTCHours()%3!==0)continue;
+    const cand=new Date(t.getTime()+17*60000);
+    if(cand.getTime()>now.getTime())return cand;
+  }
+  return null;
+}
+function updateSchedule(){
+  const el=$('snapshot-schedule');if(!el)return;
+  const next=nextScheduledRun();
+  el.textContent=next?'Scheduled every 3h at :17 UTC · next: '+next.toLocaleString():'Scheduled every 3h at :17 UTC';
+}
+updateSchedule();
 route=currentRoute();render();$('reload').onclick=load;load();
 $('trigger').onclick=()=>{
   const pass=prompt('Passphrase to start the collector:');

@@ -23,8 +23,7 @@ const routes=[
  ['finance','Financial Sector','Financial sector watch','Cybersecurity intelligence relevant to banks, payments, money services and financial institutions.'],
  ['technology','Technology Watch','Technology watch','Match public intelligence to your technology keywords. Matches are not evidence that your environment is affected.'],
  ['feed','Threat Feed','Threat intelligence feed','Browse public-source references with dates, provenance and review priorities.'],
- ['social','Social Watch','Social intelligence watch','Follow identified public accounts and distinguish optional social signals from verified advisories.'],
- ['sources','Source Monitor','Source health & coverage','Check collector results, source provenance and coverage before interpreting intelligence.']
+['social','Social Watch','Social intelligence watch','Follow identified public accounts and distinguish optional social signals from verified advisories.']
 ];
 let data={records:[],health:[],updated_at:''},sources=[],ready=false,route='overview',topic='',tech=new Set(['Microsoft IIS','Windows Server','Cisco']),keyword='',sourceSearch='',sourceGroup='',sourceStatus='',searchTimer;
 const page=$('page');
@@ -82,7 +81,7 @@ function overview(rows){
  const health=getSourceRows(sources,data.health);const ok=health.filter(h=>h.status==='OK').length,mal=rows.filter(isMalaysia);
  page.append(metrics([['Intelligence records',rows.length,'Current filtered view','teal'],['Review now',rows.filter(r=>r.priority==='Review now').length,'Priority review queue','rose'],['Malaysia-related',mal.length,'Mentions or local publisher','amber'],['Unique CVEs',cveCount(rows),'Distinct CVE identifiers','blue'],['Source checks OK',ok,health.length+' directory entries','teal']]));
  const p1=panel('Publication activity','Exact publication dates',activity(rows)),p2=panel('Triage distribution','Records by priority',priorities(rows),E('h3','field-label','Top topics'),chartBars(countsBy(rows,r=>r.topics).slice(0,6)));
- page.append(grid(p1,p2),recordsTable('Priority review queue','Review now and high-attention references; open original publications for context.',attention(rows),{limit:8}),grid(panel('Top publishers','References in current view',chartBars(countsBy(rows,r=>r.source).slice(0,7))),panel('Source health','Last recorded collection results; see Source Monitor for gaps.',chartBars(countsBy(health,h=>h.status)))));
+ page.append(grid(p1,p2),recordsTable('Priority review queue','Review now and high-attention references; open original publications for context.',attention(rows),{limit:8}),grid(panel('Top publishers','References in current view',chartBars(countsBy(rows,r=>r.source).slice(0,7))),panel('Source health','Last recorded collection results.',chartBars(countsBy(health,h=>h.status)))));
 }
 function malaysia(rows){
  const rel=rows.filter(isMalaysia),mentions=rel.filter(r=>r.malaysia),publishers=rel.filter(r=>r.malaysia_publisher),official=rel.filter(r=>OFFICIAL.has(r.tier));
@@ -125,16 +124,7 @@ function social(rows){
  page.append(metrics([['X watchlist',accounts.length,'Public accounts','teal'],['Captured signals',signals.length,'In the current view','blue'],['Review now',signals.filter(r=>r.priority==='Review now').length,'Unverified social leads','amber']]),notice('X collection is optional and requires authorized API access. Watchlist entries do not mean posts have been collected or authenticated. Confirm claims through original sources.','warning'));
  page.append(table('X public account watchlist','Review the public profile and available identity reference.',accounts,[{label:'Account',get:r=>A(r.name,r.url)},{label:'Handle',get:r=>'@'+r.handle},{label:'Region',get:r=>r.region},{label:'Identity reference',get:r=>A('View reference',r.identity_reference)},{label:'Status',get:r=>tag(data.health.find(h=>h.source_id===r.id)?.status||'Watchlist only','monitor')}],{limit:10}),recordsTable('Captured social signals','Social signals are leads, not verified incidents.',signals.sort(byDate)));
 }
-function sourceMonitor(){
- const r=getSourceRows(sources,data.health),ok=r.filter(s=>s.status==='OK').length,gaps=r.filter(s=>['Unavailable','No items','Partial','Not collected'].includes(s.status)).length;
- page.append(metrics([['Directory entries',r.length,'All monitored and manual sources','teal'],['OK',ok,'Successful last recorded check','teal'],['Coverage gaps',gaps,'Partial, unavailable or no results','amber'],['Social watchlist',r.filter(s=>s.group==='Social watchlist').length,'Optional collection','blue'],['Manual references',r.filter(s=>s.group==='Manual reference').length,'Not automatically harvested','blue']]));
- page.append(grid(panel('Collection status','Latest source checks',chartBars(countsBy(r,h=>h.status))),panel('Collection methods','Configured source directory',chartBars(countsBy(r,h=>h.group)))));
- const controls=E('div','controls-row');controls.append(field('Search sources',input(sourceSearch,'Publisher or region',v=>{sourceSearch=v;render()})),field('Collection type',selector([['','All types'],...unique(r.map(h=>h.group)).sort()],sourceGroup,v=>{sourceGroup=v;render()})),field('Check status',selector([['','All statuses'],...unique(r.map(h=>h.status)).sort()],sourceStatus,v=>{sourceStatus=v;render()})),B('Apply search',()=>{sourceSearch=controls.querySelector('input').value;render()}));page.append(controls);
- const filtered=r.filter(h=>(!sourceGroup||h.group===sourceGroup)&&(!sourceStatus||h.status===sourceStatus)&&(!sourceSearch||[h.name,h.region,h.tier,h.method].join(' ').toLowerCase().includes(sourceSearch.toLowerCase())));
- const fields=['name','region','tier','group','status','items','checked','method','details','url'].map(key=>({key,label:key}));
- page.append(table('Source directory & health','The check status describes collector results, not publisher reliability or site security.',filtered,[{label:'Publisher',get:h=>{const a=E('div');a.append(A(h.name,h.url),E('span','news-meta',h.region+' · '+h.tier));return a}},{label:'Type',get:h=>h.group},{label:'Status',get:h=>tag(h.status,sTone[h.status])},{label:'Items',get:h=>num(h.items)},{label:'Last check',get:h=>stamp(h.checked)},{label:'Method / notes',cls:'details-cell',get:h=>{const a=E('div','source-details');a.append(E('strong','',h.method),E('span','',h.details||'—'));return a}}],{fields,file:'MYSENTRY_source_health.csv',limit:15}));
-}
-const pages={overview,malaysia,vulnerabilities,finance,technology,feed,social,sources:sourceMonitor};
+const pages={overview,malaysia,vulnerabilities,finance,technology,feed,social};
 function render(){
  route=currentRoute();const meta=routes.find(r=>r[0]===route);$('breadcrumb-current').textContent=meta[1];
  document.title='MYSENTRY | '+meta[1];

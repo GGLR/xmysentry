@@ -23,7 +23,7 @@ The bundled snapshot is the existing 26 December 2026 collection: 1,063 retained
    - Build Command: **npm run build**
    - Output Directory: **dist**
    - Install Command: default (`npm install`); no third-party packages needed.
-4. Click **Deploy**. After Vercel reports success, open the assigned deployment URL and check the Overview, CVE Tracker, and Source Monitor. The URL is determined by Vercel/account availability. The ZIP does not create a live deployment.
+4. Click **Deploy**. After Vercel reports success, open the assigned deployment URL and check the Overview and CVE Tracker. The URL is determined by Vercel/account availability. The ZIP does not create a live deployment.
 5. In GitHub → **Settings → Actions → General**, verify the workflow has read/write repository permissions and that branch protection permits the workflow bot to commit snapshots, or arrange your preferred protected-branch automation. In the repository's **Actions** tab, enable the workflow if needed and run **Refresh MYSENTRY public intelligence** once to verify collection, build, and commit.
 6. Confirm Vercel's Git integration actually redeploys after an Actions-generated commit. If that commit does not trigger Vercel (e.g. Git author or project permission restrictions), create a **Deploy Hook** for your production branch in Vercel → Project Settings → Git → Deploy Hooks. In GitHub → Settings → Secrets and variables → Actions, add repository secret `VERCEL_DEPLOY_HOOK_URL` with the private URL. The workflow posts to it after a changed snapshot is committed. Keep the URL secret and do not put it in frontend variables or version control. The hook is optional and may create a duplicate deployment when Git auto-deployment also succeeds.
 
@@ -60,8 +60,6 @@ The Python collector may take several minutes and requires outbound internet acc
 - **Financial Sector:** financial-sector flagged records, Malaysia relevance and defensive review checklist.
 - **Technology Watch:** adjustable technology keywords; keywords do not establish vulnerable product versions.
 - **Threat Feed:** search, date, publisher, priority, topic, filters and CSV export.
-- **Social Watch:** public X account directory, optional authorized collection, reports as unverified leads.
-- **Source Monitor:** collection status, last check, collection type, item counts and source directory.
 
 All date timestamps shown for snapshots and source checks use Malaysia time. Record dates retain their original date types.
 
@@ -89,10 +87,9 @@ Only web assets, approved branding files, the public source directory and snapsh
 
 ## Source coverage and safety
 
-The source audit includes government advisories, Malaysian authorities, financial regulators, vendor advisories, structured CVE data, research, security news, social watchlist and manual reference material. Source availability varies, and a missing result does not establish that no threat exists. Collection is metadata-focused, with outbound source links. It does not bypass access controls or collect from private accounts. Respect publisher terms and access restrictions; use official feeds/data APIs when available.
+The source audit includes government advisories, Malaysian authorities, financial regulators, vendor advisories, structured CVE data, research, security news and manual reference material. Source availability varies, and a missing result does not establish that no threat exists. Collection is metadata-focused, with outbound source links. It does not bypass access controls or collect from private accounts. Respect publisher terms and access restrictions; use official feeds/data APIs when available.
 
-- **Optional X:** set GitHub Actions secret `X_BEARER_TOKEN` and manually choose `collect_x` when dispatching the workflow. API access and charges depend on the account. Do not store tokens in public files. Scheduled refresh only collects public web data.
-- **Seed references:** user-supplied references are excluded from the default feed until explicitly enabled; the historical Carnegie catalog and social signals are separate opt-ins.
+- **Seed references:** user-supplied references are excluded from the default feed until explicitly enabled; the historical Carnegie catalog is a separate opt-in.
 - Records are references, not confirmed incidents. Duplicate reports may cover the same event. MYSENTRY triage is a review heuristic, not official CVSS or a risk rating. Keyword labels and source origin do not establish local compromise or affected versions.
 - Never include private customer, financial, incident, or internal infrastructure data in this public repository or the snapshot. The system has no authentication layer.
 - Frontend renders untrusted source metadata as text, validates outbound HTTP(S) links, escapes CSV formulas and sends a restrictive Content Security Policy.

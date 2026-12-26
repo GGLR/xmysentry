@@ -12,9 +12,7 @@ const paths={
  vulnerabilities:'M12 22C4 18 3 14 3 5l9-3 9 3c0 9-1 13-9 17z M12 7v5 M12 16h.01',
  finance:'M3 9l9-6 9 6 M4 10h16 M6 12v6 M12 12v6 M18 12v6 M3 21h18',
  technology:'M4 4h16v12H4z M8 20h8 M12 16v4',
- feed:'M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5',
- social:'M21 11.5a8 8 0 0 1-8 8H9l-5 2 1-5a8 8 0 0 1-2-5 8.5 8.5 0 0 1 9-8.5 8.5 8.5 0 0 1 9 8.5z M8 11h.01 M12 11h.01 M16 11h.01',
- sources:'M4 4h16v5H4z M4 15h16v5H4z M7 6.5h.01 M7 17.5h.01 M12 9v6'
+ feed:'M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5'
 };
 const routes=[
  ['overview','Overview','Cyber intelligence overview','A consolidated view of public advisories, vulnerabilities and emerging cybersecurity reporting.'],
@@ -22,8 +20,7 @@ const routes=[
  ['vulnerabilities','CVE Tracker','Vulnerability intelligence','Review CVE references, exploitation evidence, reported CVSS and available EPSS enrichment.'],
  ['finance','Financial Sector','Financial sector watch','Cybersecurity intelligence relevant to banks, payments, money services and financial institutions.'],
  ['technology','Technology Watch','Technology watch','Match public intelligence to your technology keywords. Matches are not evidence that your environment is affected.'],
- ['feed','Threat Feed','Threat intelligence feed','Browse public-source references with dates, provenance and review priorities.'],
-['social','Social Watch','Social intelligence watch','Follow identified public accounts and distinguish optional social signals from verified advisories.']
+ ['feed','Threat Feed','Threat intelligence feed','Browse public-source references with dates, provenance and review priorities.']
 ];
 let data={records:[],health:[],updated_at:''},sources=[],ready=false,route='overview',topic='',tech=new Set(['Microsoft IIS','Windows Server','Cisco']),keyword='',sourceSearch='',sourceGroup='',sourceStatus='',searchTimer;
 const page=$('page');
@@ -34,10 +31,10 @@ function closeMenu(){$('sidebar').classList.remove('open');$('menu-toggle').setA
 $('menu-toggle').onclick=()=>{const open=$('sidebar').classList.toggle('open');$('menu-toggle').setAttribute('aria-expanded',String(open))};
 $('nav').addEventListener('click',closeMenu);
 window.addEventListener('hashchange',()=>{if(location.hash==='#content')return;route=currentRoute();closeMenu();render()});
-function filters(){return {query:$('query').value,period:$('period').value,publisher:$('publisher').value,priority:$('priority').value,history:$('history').checked,social:$('social').checked,unverified:$('unverified').checked}}
-for(const id of ['period','publisher','priority','history','social','unverified'])$(id).addEventListener('change',render);
+function filters(){return {query:$('query').value,period:$('period').value,publisher:$('publisher').value,priority:$('priority').value,history:$('history').checked,unverified:$('unverified').checked}}
+for(const id of ['period','publisher','priority','history','unverified'])$(id).addEventListener('change',render);
 $('query').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,160)});
-$('reset').onclick=()=>{for(const id of ['query','publisher','priority'])$(id).value='';$('period').value='all';for(const id of ['history','social','unverified'])$(id).checked=false;topic='';render()};
+$('reset').onclick=()=>{for(const id of ['query','publisher','priority'])$(id).value='';$('period').value='all';for(const id of ['history','unverified'])$(id).checked=false;topic='';render()};
 $('close-dialog').onclick=()=>$('detail-dialog').close();
 function notice(text,tone=''){const n=E('div','notice '+tone);n.append(E('span','dot '+(tone==='warning'?'amber':tone==='error'?'red':'')),E('span','',text));return n}
 function metrics(items){const grid=E('div','metric-grid'+(items.length<=3?' three':''));for(const [label,value,note,tone] of items){const box=E('div','metric tone-'+(tone||'neutral'));box.append(E('div','metric-label',label),E('div','metric-value',typeof value==='number'?num(value):value),E('div','metric-note',note));grid.append(box)}return grid}
@@ -119,12 +116,7 @@ function feed(rows){
  const topics=unique(rows.flatMap(r=>list(r.topics))).sort();if(topic&&!topics.includes(topic))topic='';
  const controls=E('div','controls-row');controls.append(field('Topic',selector([['','All topics'],...topics],topic,v=>{topic=v;render()})));const f=topic?rows.filter(r=>list(r.topics).includes(topic)):rows;page.append(controls,recordsTable('All references','Sorted by recorded date; source status and date type are retained.',f.sort(byDate),{limit:15}));
 }
-function social(rows){
- const accounts=sources.filter(s=>s.mode==='x');const signals=rows.filter(r=>r.tier==='Social signal');
- page.append(metrics([['X watchlist',accounts.length,'Public accounts','teal'],['Captured signals',signals.length,'In the current view','blue'],['Review now',signals.filter(r=>r.priority==='Review now').length,'Unverified social leads','amber']]),notice('X collection is optional and requires authorized API access. Watchlist entries do not mean posts have been collected or authenticated. Confirm claims through original sources.','warning'));
- page.append(table('X public account watchlist','Review the public profile and available identity reference.',accounts,[{label:'Account',get:r=>A(r.name,r.url)},{label:'Handle',get:r=>'@'+r.handle},{label:'Region',get:r=>r.region},{label:'Identity reference',get:r=>A('View reference',r.identity_reference)},{label:'Status',get:r=>tag(data.health.find(h=>h.source_id===r.id)?.status||'Watchlist only','monitor')}],{limit:10}),recordsTable('Captured social signals','Social signals are leads, not verified incidents.',signals.sort(byDate)));
-}
-const pages={overview,malaysia,vulnerabilities,finance,technology,feed,social};
+const pages={overview,malaysia,vulnerabilities,finance,technology,feed};
 function render(){
  route=currentRoute();const meta=routes.find(r=>r[0]===route);$('breadcrumb-current').textContent=meta[1];
  document.title='MYSENTRY | '+meta[1];

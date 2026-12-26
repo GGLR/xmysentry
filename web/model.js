@@ -14,7 +14,7 @@ export function filterRecords(records,filters={},page='overview',now=new Date())
  const q=clean(filters.query).trim().toLowerCase(),cut=filters.period&&filters.period!=='all'?cutoffDays(filters.period,now):null;
  return records.filter(r=>{
   if(r.source_id==='epss')return false;
-  if(r.tier==='Social signal'&&!filters.social&&page!=='social')return false;
+  if(r.tier==='Social signal')return false;
   if(r.provenance==='user supplied'&&!filters.unverified)return false;
   if(r.source_id==='carnegie'&&!filters.history)return false;
   if(cut&&(!validDate(r.date)||r.date<cut||r.date>dayKey(now)))return false;

@@ -3,12 +3,6 @@ on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
-    inputs:
-      collect_x:
-        description: "Also collect X signals (authorized access, may incur API charges)"
-        type: boolean
-        required: false
-        default: false
 permissions:
   contents: write
 concurrency:
@@ -31,13 +25,7 @@ jobs:
           python -m unittest discover -s tests -v
           npm test
       - name: Collect public web sources
-        if: inputs.collect_x != true
         run: python collector.py
-      - name: Collect web and optional authorized X sources
-        if: inputs.collect_x == true
-        env:
-          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
-        run: python collector.py --include-x
       - name: Validate Vercel build
         run: npm run build
       - name: Commit snapshot

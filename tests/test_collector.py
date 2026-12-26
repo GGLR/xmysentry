@@ -50,9 +50,10 @@ class CollectorTests(unittest.TestCase):
         rows=parse_ghsa([{'ghsa_id':'GHSA-abcd-efgh-1234','html_url':'https://github.com/advisories/GHSA-abcd-efgh-1234','summary':'Test dependency advisory','cve_id':'CVE-2026-12345','published_at':'2026-12-25T00:00:00Z','cvss':{'score':7.3}}],S['ghsa'])
         self.assertEqual(rows[0]['cvss'],7.3);self.assertEqual(rows[0]['cves'],['CVE-2026-12345'])
     def test_social_opt_in(self):
-        self.assertEqual(collect_source(S['x-mycert'],[])[1]['status'],'Watchlist only')
+        x={'id':'x-mycert','name':'MyCERT on X','tier':'Social signal','region':'Malaysia','url':'https://x.com/mycert','mode':'x','handle':'mycert'}
+        self.assertEqual(collect_source(x,[])[1]['status'],'Watchlist only')
         data={'data':[{'id':'123','text':'Alert: critical CVE-2026-12345 exploited in the wild. Example raw text','created_at':'2026-12-25T00:00:00Z'},{'id':'124','text':'Good morning'}]}
-        rows=parse_x_posts(data,S['x-mycert'])
+        rows=parse_x_posts(data,x)
         self.assertEqual(len(rows),1);self.assertEqual(rows[0]['priority'],'Monitor');self.assertNotIn('Example raw text',json.dumps(rows[0]))
     def test_table(self):
         html=b'<table><tr><td>2026</td><td>Cybersecurity banking guidance</td><td>25 Dec 2026</td><td><a href="/document.pdf">Download</a></td></tr></table>'

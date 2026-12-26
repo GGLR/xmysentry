@@ -26,6 +26,8 @@ jobs:
           npm test
       - name: Collect public web sources
         run: python collector.py
+      - name: Collect global public intelligence
+        run: python global_collector.py
       - name: Validate Vercel build
         run: npm run build
       - name: Commit snapshot
@@ -33,7 +35,7 @@ jobs:
         run: |
           git config user.name "mysentry[bot]"
           git config user.email "mysentry[bot]@users.noreply.github.com"
-          git add data/snapshot.json
+          git add data/snapshot.json data/global
           if git diff --staged --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else

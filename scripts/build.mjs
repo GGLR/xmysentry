@@ -1,10 +1,18 @@
 import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const snapshot=JSON.parse(await readFile(path.join(root,'data/snapshot.json'),'utf8'));
 const sources=JSON.parse(await readFile(path.join(root,'sources.json'),'utf8'));
+const globalDir=path.join(root,'data','global');
+const globalFiles=['news.json','sanctions.json','sanctions_changes.json','fatf_jurisdictions.json','fatf_jurisdiction_history.json','sources.json','meta.json'];
+const globalData={};
+for (const file of globalFiles) {
+  const full=path.join(globalDir,file);
+  if (existsSync(full)) globalData[file]=JSON.parse(await readFile(full,'utf8'));
+}
 if(!Array.isArray(snapshot.records)||!Array.isArray(snapshot.health)||!Array.isArray(sources)) throw new Error('Invalid MYSENTRY dataset');
 if(sources.some(s=>typeof s.id!=='string'||typeof s.name!=='string')) throw new Error('Invalid source directory');
 if(snapshot.records.some(r=>typeof r.id!=='string'||typeof r.title!=='string'||!Array.isArray(r.cves)||!Array.isArray(r.topics))) throw new Error('Invalid intelligence record');
@@ -16,4 +24,8 @@ await cp(path.join(root,'assets'),path.join(dist,'assets'),{recursive:true});
 // Publish an explicit allowlist: only public data, frontend code and approved design assets.
 await writeFile(path.join(dist,'data/snapshot.json'),JSON.stringify(snapshot));
 await writeFile(path.join(dist,'data/sources.json'),JSON.stringify(sources));
+await mkdir(path.join(dist,'data','global'),{recursive:true});
+for (const file of globalFiles) {
+  if (globalData[file] !== undefined) await writeFile(path.join(dist,'data','global',file), JSON.stringify(globalData[file]));
+}
 console.log('MYSENTRY: built '+snapshot.records.length+' public intelligence records, '+sources.length+' directory entries into dist/');

@@ -1,0 +1,171 @@
+[
+  {
+    "id": "un-peace",
+    "name": "UN News — Peace and Security",
+    "org": "United Nations",
+    "method": "rss",
+    "priority": "High",
+    "url": "https://news.un.org/feed/subscribe/en/news/topic/peace-and-security/feed/rss.xml",
+    "tier": "Official",
+    "region": "Global",
+    "note": "Verified public RSS feed for peace and security."
+  },
+  {
+    "id": "un-all",
+    "name": "UN News — All News",
+    "org": "United Nations",
+    "method": "rss",
+    "priority": "High",
+    "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+    "tier": "Official",
+    "region": "Global",
+    "note": "Deduplicate against un-peace by valid GUID or canonical URL."
+  },
+  {
+    "id": "unsc-updates",
+    "name": "UN Security Council — Sanctions Updates",
+    "org": "United Nations Security Council",
+    "method": "rss_html_table",
+    "priority": "Critical",
+    "url": "https://main.un.org/securitycouncil/en/feed/1.0/updates_unsc_consolidated_list",
+    "url2": "https://main.un.org/securitycouncil/en/content/list-updates-unsc-consolidated-list",
+    "tier": "Official",
+    "region": "Global",
+    "note": "RSS change notifications plus the public update-history table. Deduplicate repeated GUIDs and generic titles; classify new/amendment/delisting. Automated HTML collection unavailable; manual reference only.",
+    "manual": true
+  },
+  {
+    "id": "un-sanctions-xml",
+    "name": "UN Consolidated Sanctions List",
+    "org": "United Nations Security Council",
+    "method": "xml_sanctions",
+    "priority": "Critical",
+    "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
+    "url2": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
+    "tier": "Official",
+    "region": "Global",
+    "note": "Parse individual/entity listings. Diff by permanent reference number. Never replace a valid dataset with empty/invalid XML."
+  },
+  {
+    "id": "unodc-press",
+    "name": "UNODC — Global Press Releases",
+    "org": "United Nations Office on Drugs and Crime",
+    "method": "rss_html",
+    "priority": "High",
+    "url": "https://www.unodc.org/unodc/feed/press-releases.xml",
+    "url2": "https://www.unodc.org/unodc/en/press/index.html",
+    "tier": "Official",
+    "region": "Global",
+    "note": "RSS first, HTML fallback. Monitor money laundering, financial crime, cybercrime, scams, trafficking, organised crime, corruption, terrorism and drug trafficking. No statistics API."
+  },
+  {
+    "id": "unodc-roseap",
+    "name": "UNODC — Southeast Asia and the Pacific",
+    "org": "UNODC Regional Office",
+    "method": "html",
+    "priority": "High",
+    "url": "https://www.unodc.org/roseap/",
+    "tier": "Official",
+    "region": "ASEAN",
+    "note": "Prioritise Malaysia/ASEAN, scam centres, cyber fraud, underground banking, trafficking, laundering and regional organised crime."
+  },
+  {
+    "id": "fatf-news",
+    "name": "FATF — News",
+    "org": "Financial Action Task Force",
+    "method": "html",
+    "priority": "Critical",
+    "url": "https://www.fatf-gafi.org/en/the-fatf/news.html",
+    "tier": "Official",
+    "region": "Global",
+    "note": "Announcements, statements, plenary outcomes, regulatory developments, typologies and AML/CFT/CPF updates. No undocumented APIs. Collection blocked by robots.txt; manual reference only.",
+    "manual": true
+  },
+  {
+    "id": "fatf-publications",
+    "name": "FATF — Publications",
+    "org": "Financial Action Task Force",
+    "method": "html",
+    "priority": "High",
+    "url": "https://www.fatf-gafi.org/en/publications.html",
+    "tier": "Official",
+    "region": "Global",
+    "note": "Publication metadata and links. Manual Reference if automated HTML collection is unavailable. Collection blocked by robots.txt; manual reference only.",
+    "manual": true
+  },
+  {
+    "id": "fatf-jurisdictions",
+    "name": "FATF — Monitored Jurisdictions",
+    "org": "Financial Action Task Force",
+    "method": "fatf_jurisdictions",
+    "priority": "Critical",
+    "url": "https://www.fatf-gafi.org/en/publications/High-risk-and-other-monitored-jurisdictions.html",
+    "tier": "Official",
+    "region": "Global",
+    "note": "High-risk/call-for-action and increased-monitoring statements, additions/removals and dates. Maintain history; do not derive from media or keyword risk scores. Collection blocked by robots.txt; manual reference only.",
+    "manual": true
+  },
+  {
+    "id": "interpol",
+    "name": "INTERPOL — News and Events",
+    "org": "International Criminal Police Organization",
+    "method": "html",
+    "priority": "High",
+    "url": "https://www.interpol.int/en/News-and-Events",
+    "tier": "Official",
+    "region": "Global",
+    "paginate": {
+      "param": "page",
+      "max_pages": 3
+    },
+    "note": "News/events with permitted pagination. No APIs. Do not scrape the personal Red Notice database."
+  },
+  {
+    "id": "europol-news",
+    "name": "EUROPOL — Newsroom",
+    "org": "European Union Agency for Law Enforcement Cooperation",
+    "method": "html",
+    "priority": "High",
+    "url": "https://www.europol.europa.eu/media-press/newsroom",
+    "tier": "Official",
+    "region": "Global",
+    "note": "No /api/ endpoints. Manual Reference if public HTML collection is unavailable. Automated HTML collection unavailable; manual reference only.",
+    "manual": true
+  },
+  {
+    "id": "europol-publications",
+    "name": "EUROPOL — Publications and Reports",
+    "org": "Europol",
+    "method": "html",
+    "priority": "High",
+    "url": "https://www.europol.europa.eu/publications-events",
+    "tier": "Official",
+    "region": "Global",
+    "note": "Publication metadata and original document links. Automated HTML collection unavailable; manual reference only.",
+    "manual": true
+  },
+  {
+    "id": "un-ga",
+    "name": "UN General Assembly",
+    "org": "United Nations",
+    "method": "discovery",
+    "priority": "High",
+    "url": "https://www.un.org/en/ga/rss/index.shtml",
+    "tier": "Official",
+    "region": "Global",
+    "note": "Discover and validate public RSS/Atom feeds; skip feeds requiring APIs or authentication."
+  },
+  {
+    "id": "un-webtv",
+    "name": "United Nations Web TV",
+    "org": "United Nations",
+    "method": "discovery",
+    "priority": "High",
+    "url": "https://www.un.org/webcast/rss/",
+    "tier": "Official",
+    "region": "Global",
+    "content_type": "audiovisual",
+    "note": "Discover feeds for Security Council, General Assembly, press conferences and briefings. Classify as audiovisual/meeting references. Automated HTML collection unavailable; manual reference only.",
+    "manual": true
+  }
+]

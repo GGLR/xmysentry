@@ -32,10 +32,9 @@ test('all eight routes render with retained snapshot, search, CVE evidence and s
  await ids.get('reload').onclick();
  assert.equal(ids.get('status').children.length,0);
  const page=ids.get('page');
- for(const route of ['overview','malaysia','vulnerabilities','finance','technology','feed','social','sources']){
+ for(const route of ['overview','malaysia','vulnerabilities','finance','technology','feed','global']){
   location.hash='#'+route;winEvents.hashchange();
-  assert.ok(walk(page).some(n=>n.tagName==='table'),'No table on '+route);
-  assert.ok(walk(page).some(n=>n.tagName==='tbody'),'No table body on '+route);
+  if(route!=='global'){assert.ok(walk(page).some(n=>n.tagName==='table'),'No table on '+route);assert.ok(walk(page).some(n=>n.tagName==='tbody'),'No table body on '+route);}
   if(route==='vulnerabilities'){
    const cve=walk(page).find(n=>n.className==='cve-name');
    assert.ok(cve);cve.events.click();

@@ -1,0 +1,60 @@
+name: Refresh MYSENTRY public intelligence
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      collect_x:
+        description: "Also collect X signals (authorized access, may incur API charges)"
+        type: boolean
+        required: false
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: mysentry-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test collector and dashboard
+        run: |
+          python -m unittest discover -s tests -v
+          npm test
+      - name: Collect public web sources
+        if: inputs.collect_x != true
+        run: python collector.py
+      - name: Collect web and optional authorized X sources
+        if: inputs.collect_x == true
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: python collector.py --include-x
+      - name: Validate Vercel build
+        run: npm run build
+      - name: Commit snapshot
+        id: commit
+        run: |
+          git config user.name "mysentry[bot]"
+          git config user.email "mysentry[bot]@users.noreply.github.com"
+          git add data/snapshot.json
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Refresh MYSENTRY snapshot"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Trigger optional Vercel Deploy Hook
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: python scripts/vercel_hook.py

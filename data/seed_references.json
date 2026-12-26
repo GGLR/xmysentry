@@ -1,0 +1,289 @@
+[
+  [
+    "cert-eu",
+    "AI-driven attacks are here. Close the doors before the break",
+    "https://cert.europa.eu/blog/close-the-doors-before-the-break",
+    "",
+    "confirmed listing"
+  ],
+  [
+    "nc4",
+    "NC4-ALR-2026-000019: Critical RCE vulnerability in Microsoft IIS / ASP.NET (NemesIIS / CVE-2026-142748)",
+    "https://www.nc4.gov.my/alertAdvisory-detail/NC4-ALR-2026-000019",
+    "",
+    "confirmed listing"
+  ],
+  [
+    "mycert",
+    "MA-1518.122026: Active exploitation of critical Microsoft IIS vulnerabilities: CVE-2026-142748 and CVE-2026-145705",
+    "https://www.mycert.org.my/portal/",
+    "2026-12-11",
+    "confirmed listing"
+  ],
+  [
+    "mycert",
+    "MA-1517.122026: Agentic AI attack frameworks exploiting vulnerabilities in internet-facing products",
+    "https://www.mycert.org.my/portal/",
+    "2026-12-10",
+    "confirmed listing"
+  ],
+  [
+    "mycert",
+    "MA-1501.112026: MyCERT advisory reference",
+    "https://www.mycert.org.my/portal/advisories?id=431fab9c-d24c-4a27-ba93-e92edafdefa5",
+    "",
+    "user supplied"
+  ],
+  [
+    "mycert",
+    "MA-1495.112026: MyCERT advisory reference",
+    "https://www.mycert.org.my/portal/advisories?id=431fab9c-d24c-4a27-ba93-e92edafdefa5",
+    "",
+    "user supplied"
+  ],
+  [
+    "crowdstrike",
+    "Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance",
+    "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/",
+    "",
+    "user supplied"
+  ],
+  [
+    "crowdstrike",
+    "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign",
+    "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+    "2026-10-29",
+    "confirmed listing"
+  ],
+  [
+    "borneo",
+    "Customers urged to stay vigilant when banking online amid rising cyber threats",
+    "https://www.theborneopost.com/2026/12/11/customers-urged-to-stay-vigilant-when-banking-online-amid-rising-cyber-threats/",
+    "2026-12-11",
+    "confirmed listing"
+  ],
+  [
+    "fintech",
+    "Malaysia Warns Against Letting AI Agents Access Your Bank Account",
+    "https://fintechnews.my/63034/ai/malaysia-ai-agents-bank/",
+    "2026-12-15",
+    "confirmed listing"
+  ],
+  [
+    "esecurity",
+    "Beyond Black Friday: Why Holiday Cyber Threats Last All Season",
+    "https://www.esecurityplanet.com/cybersecurity/beyond-black-friday-why-holiday-cyber-threats-last-all-season/",
+    "2026-12-07",
+    "confirmed listing"
+  ],
+  [
+    "amirul",
+    "Sustained Web Attacks Against Malaysia’s Financial Sector",
+    "https://amirulcyber.com/2026/10/08/sustained-web-attacks-malaysia-financial-sector/",
+    "2026-10-08",
+    "confirmed listing"
+  ],
+  [
+    "carnegie",
+    "Timeline of Cyber Incidents Involving Financial Institutions",
+    "https://carnegieendowment.org/features/fincyber-timeline",
+    "",
+    "confirmed listing"
+  ],
+  [
+    "itnews",
+    "ARTEX AI hacking framework spreads to another China-linked group",
+    "https://www.itnews.com.au/news/artex-ai-hacking-framework-spreads-to-another-china-linked-group-630045",
+    "",
+    "user supplied"
+  ],
+  [
+    "nc4",
+    "NC4-ALR-2026-000008: Heightened Hacktivist and Opportunistic Activity Targeting Malaysian Financial Institutions",
+    "https://www.nc4.gov.my/alertAdvisory-detail/NC4-ALR-2026-000008",
+    "",
+    "user supplied"
+  ],
+  [
+    "cisco",
+    "Cisco Secure Email Gateway Code Injection Vulnerability (CVE-2026-131530)",
+    "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+    "2026-12-09",
+    "confirmed listing"
+  ],
+  [
+    "cve",
+    "CVE-2026-131530 record",
+    "https://www.cve.org/CVERecord?id=CVE-2026-131530",
+    "2026-12-09",
+    "confirmed listing"
+  ],
+  [
+    "cert-eu",
+    "Security Advisory 2026-026: Critical Code Injection Vulnerability in Cisco Secure Email Gateway (CVE-2026-131530)",
+    "https://cert.europa.eu/publications/security-advisories/2026-026/",
+    "2026-12-10",
+    "confirmed listing"
+  ],
+  [
+    "canada",
+    "Cisco security advisory AV26-1250 (CVE-2026-131530)",
+    "https://www.cyber.gc.ca/en/alerts-advisories/cisco-security-advisory-av26-1250",
+    "2026-12-09",
+    "confirmed listing"
+  ],
+  [
+    "thn",
+    "Hackers exploit Cisco Secure Email Gateway flaw (CVE-2026-131530)",
+    "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
+    "2026-12-10",
+    "user supplied"
+  ],
+  [
+    "msrc",
+    "Customer guidance for the out-of-band IIS security update CVE-2026-105519",
+    "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519/",
+    "2026-12-10",
+    "confirmed listing"
+  ],
+  [
+    "msrc",
+    "Microsoft Security Update Guide: CVE-2026-105519",
+    "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-105519",
+    "",
+    "user supplied"
+  ],
+  [
+    "thn",
+    "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability (CVE-2026-105519)",
+    "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
+    "2026-12-11",
+    "confirmed listing"
+  ],
+  [
+    "socprime",
+    "CVE-2026-105519: Actively Exploited Microsoft IIS Zero-Day Vulnerability Enables Remote Code Execution",
+    "https://socprime.com/blog/cve-2026-105519-actively-exploited-microsoft-iis-zero-day-vulnerability-enables-remote-code-execution/",
+    "2026-12-11",
+    "confirmed listing"
+  ],
+  [
+    "huntress",
+    "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
+    "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+    "2026-12-16",
+    "confirmed listing"
+  ],
+  [
+    "bnm",
+    "Ensuring Safe and Reliable Access to Financial Services",
+    "https://www.bnm.gov.my/news/ensuring-safe-and-reliable-access-to-financial-services/",
+    "",
+    "confirmed listing"
+  ],
+  [
+    "bnm",
+    "Statement on FinTIP Alert",
+    "https://www.bnm.gov.my/news/statement-on-fintip-alert/",
+    "2023-10-27",
+    "confirmed listing"
+  ],
+  [
+    "sc",
+    "SC: Stay Vigilant, Observe Good Cybersecurity Practices",
+    "https://www.sc.com.my/resources/media/media-release/sc-stay-vigilant-observe-good-cybersecurity-practices",
+    "2026-12-24",
+    "confirmed listing"
+  ],
+  [
+    "abm",
+    "Customers urged to keep online banking credentials secure, including from AI applications",
+    "https://www.abm.org.my/press-releases/customers-urged-to-keep-online-banking-credentials-secure-including-from-artificial-intelligence-applications-ai-apps/",
+    "2026-12-11",
+    "confirmed listing"
+  ],
+  [
+    "paynet",
+    "PayNet Introduces Temporary Precautionary Measures to Safeguard Digital Payments",
+    "https://paynet.my/about-us/media-centre/press-release/paynet-introduces-temporary-precautionary-measures-to-safeguard-digital-payments.html",
+    "",
+    "confirmed listing"
+  ],
+  [
+    "cyber999",
+    "Holiday Cyber Security Best Practices",
+    "https://www.cybersecurity.my/portal-main/advisories-details/a28b25fd-003d-11f2-b873-0050568ccc16",
+    "2026-12-25",
+    "confirmed listing"
+  ],
+  [
+    "mas",
+    "MAS Statement in Response to Media Queries Regarding Cybersecurity Incidents at Financial Institutions",
+    "https://www.mas.gov.sg/news/media-releases/2026/mas-statement-in-response-to-media-queries-regarding-cybersecurity-incidents-at-fis",
+    "2026-12-03",
+    "confirmed listing"
+  ],
+  [
+    "singcert",
+    "Advisory on Malware Campaigns Spreading Through WhatsApp",
+    "https://www.csa.gov.sg/alerts-and-advisories/advisories/ad-2026-013/",
+    "",
+    "confirmed listing"
+  ],
+  [
+    "ic3",
+    "Scammers Impersonating Law Enforcement and Government Officials in Fraud Schemes",
+    "https://www.ic3.gov/PSA/2026/psa260917",
+    "",
+    "confirmed listing"
+  ],
+  [
+    "lowyat",
+    "MCMC, NACSA Urge Malaysians To Stay Alert Amid Rising Cyber Threats",
+    "https://www.lowyat.net/2026/412097/mcmc-nacsa-alert-rising-cyber-threats/",
+    "",
+    "confirmed listing"
+  ],
+  [
+    "bernama",
+    "MCMC, NACSA Urge Public To Step Up Cybersecurity Measures",
+    "https://www.bernama.com/en/news.php?id=2650997",
+    "2026-12-22",
+    "confirmed listing"
+  ],
+  [
+    "therecord",
+    "Japanese cybersecurity giant Trend Micro breached through Microsoft vulnerability",
+    "https://therecord.media/trend-micro-nemesiis-breach",
+    "2026-12-16",
+    "confirmed listing"
+  ],
+  [
+    "unit42",
+    "The Com’s Identity-Centric Extortion Operations Are Using Cloud-Enabled Lateral Movement",
+    "https://unit42.paloaltonetworks.com/identity-extortion-cloud-lateral-movement/",
+    "",
+    "confirmed listing"
+  ],
+  [
+    "jpdp",
+    "Kenyataan Media: Perkukuh Perlindungan Data Peribadi Dalam Mendepani Ancaman Siber Semasa",
+    "https://www.pdp.gov.my/pengumuman/",
+    "2026-12-24",
+    "confirmed listing"
+  ],
+  [
+    "bernama",
+    "National Cyber Threat Level Raised To Caution Effective Dec 24 - MKN",
+    "https://www.bernama.com/en/news.php?id=2649781",
+    "2026-12-18",
+    "confirmed listing"
+  ],
+  [
+    "abm",
+    "Banking and payment services industry introduces precautionary measures to keep digital payments safe",
+    "https://www.abm.org.my/press-releases/banking-and-payment-services-industry-introduces-temporary-rm10000-per-transaction-limit-as-a-precautionary-step-to-keep-digital-payments-safe/",
+    "2026-12-19",
+    "confirmed listing"
+  ]
+]

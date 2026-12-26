@@ -1,0 +1,14 @@
+{
+  "name": "mysentry",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MYSENTRY public-source cyber intelligence dashboard for Vercel.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {"node": ">=20"}
+}

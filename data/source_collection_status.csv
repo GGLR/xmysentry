@@ -1,0 +1,72 @@
+﻿source_id,source,checked_at,status,items,method,error
+cisco,Cisco PSIRT,2026-12-26T14:07:37+00:00,Unavailable,0,auto,RSS: PermissionError: robots.txt returned HTTP 403; collection skipped; HTML listing: PermissionError: robots.txt returned HTTP 403; collection skipped
+mycert,MyCERT,2026-12-26T14:07:37+00:00,Unavailable,0,html,HTML listing: PermissionError: robots.txt returned HTTP 403; collection skipped; HTML listing: PermissionError: robots.txt returned HTTP 403; collection skipped
+nc4,NC4 Malaysia,2026-12-26T14:09:19+00:00,OK,8,HTML listing,
+crowdstrike,CrowdStrike,2026-12-26T14:09:19+00:00,OK,45,HTML listing,
+msrc,Microsoft MSRC,2026-12-26T14:07:45+00:00,No items,0,HTML listing,HTML listing: PermissionError: Crawl delay exceeds collector budget
+thn,The Hacker News,2026-12-26T14:07:51+00:00,OK,45,RSS,
+huntress,Huntress,2026-12-26T14:07:52+00:00,OK,8,HTML listing,
+cert-eu,CERT-EU,2026-12-26T14:09:39+00:00,OK,75,HTML listing,
+canada,Canadian Centre for Cyber Security,2026-12-26T14:07:58+00:00,Unavailable,0,auto,HTML listing: ValueError: Response exceeds download limit; HTML listing: ValueError: Response exceeds download limit
+borneo,The Borneo Post,2026-12-26T14:07:59+00:00,OK,2,RSS,
+cve,CVE Program,2026-12-26T14:10:21+00:00,OK,14,CVE record,
+fintech,Fintech News Malaysia,2026-12-26T14:08:00+00:00,OK,10,RSS,
+socprime,SOC Prime,2026-12-26T14:09:21+00:00,OK,5,HTML listing,
+esecurity,eSecurity Planet,2026-12-26T14:08:04+00:00,OK,21,HTML listing,
+carnegie,Carnegie Endowment,2026-12-26T14:08:08+00:00,OK,45,Timeline headings,
+amirul,Amirul Cyber,2026-12-26T14:09:29+00:00,Partial,5,HTML listing,RSS: HTTPError: HTTP Error 404: Not Found
+itnews,iTnews,2026-12-26T14:08:09+00:00,OK,8,RSS,
+cisa,CISA KEV,2026-12-26T14:08:09+00:00,Partial,180,Official CISA GitHub mirror,KEV JSON: PermissionError: robots.txt returned HTTP 403; collection skipped
+bnm-fca,BNM Financial Consumer Alert List,2026-12-26T14:22:27+00:00,Reference only,0,reference,Manual lookup resource; no automated extraction configured.
+abm,Association of Banks in Malaysia,2026-12-26T14:22:31+00:00,Unavailable,0,auto,HTML listing: PermissionError: robots.txt returned HTTP 503; collection skipped
+bnm,Bank Negara Malaysia,2026-12-26T14:22:33+00:00,Unavailable,0,auto,HTML listing: HTTPError: HTTP Error 403: Forbidden
+mas,Monetary Authority of Singapore,2026-12-26T14:22:33+00:00,No items,0,HTML listing,"No matching records; check listing markup, JS rendering or source filters."
+aibim,AIBIM,2026-12-26T14:25:49+00:00,No items,0,HTML table,"No matching records; check listing markup, JS rendering or source filters."
+nacsa,NACSA Malaysia,2026-12-26T14:22:35+00:00,Unavailable,0,html,HTML listing: PermissionError: robots.txt returned HTTP 503; collection skipped
+paynet,PayNet,2026-12-26T14:25:47+00:00,OK,3,HTML listing,
+acsc,Australian Cyber Security Centre,2026-12-26T14:22:38+00:00,Unavailable,0,auto,HTML listing: PermissionError: robots.txt returned HTTP 403; collection skipped
+cisa-advisories,CISA Cybersecurity Advisories,2026-12-26T14:22:39+00:00,Unavailable,0,auto,HTML listing: PermissionError: robots.txt returned HTTP 403; collection skipped
+ncsc-uk,UK NCSC,2026-12-26T14:22:40+00:00,OK,20,RSS,
+sc,Securities Commission Malaysia,2026-12-26T14:25:55+00:00,OK,90,HTML listing,
+singcert,Singapore CSA / SingCERT,2026-12-26T14:22:41+00:00,OK,8,HTML listing,
+cyber999,CyberSecurity Malaysia – Cyber999,2026-12-26T14:25:54+00:00,OK,8,HTML listing,
+hkcert,HKCERT,2026-12-26T14:22:43+00:00,OK,1,HTML listing,
+nvd,NIST National Vulnerability Database,2026-12-26T14:22:44+00:00,OK,80,NVD API,
+epss,FIRST EPSS,2026-12-26T14:22:45+00:00,OK,14,EPSS API,
+certcc,CERT/CC Vulnerability Notes,2026-12-26T14:22:47+00:00,OK,15,RSS,
+ghsa,GitHub Advisory Database,2026-12-26T14:22:47+00:00,OK,40,GHSA API,
+ic3,FBI IC3 Public Alerts,2026-12-26T14:22:49+00:00,OK,22,HTML listing,
+paloalto,Palo Alto Security Advisories,2026-12-26T14:22:51+00:00,OK,21,RSS,
+redhat,Red Hat Security Advisories,2026-12-26T14:22:53+00:00,Unavailable,0,auto,RSS: PermissionError: robots.txt returned HTTP 403; collection skipped; HTML listing: PermissionError: robots.txt returned HTTP 403; collection skipped
+jpcert,JPCERT/CC,2026-12-26T14:25:55+00:00,No items,0,"Discovered RSS, HTML listing","No matching records; check listing markup, JS rendering or source filters."
+ubuntu,Ubuntu Security Notices,2026-12-26T14:22:54+00:00,OK,10,RSS,
+ms-threat,Microsoft Threat Intelligence,2026-12-26T14:22:57+00:00,OK,12,HTML listing,
+talos,Cisco Talos Intelligence,2026-12-26T14:22:58+00:00,OK,15,RSS,
+mandiant,Google Threat Intelligence / Mandiant,2026-12-26T14:22:58+00:00,OK,20,RSS,
+unit42,Palo Alto Unit 42,2026-12-26T14:22:58+00:00,OK,15,RSS,
+sans,SANS Internet Storm Center,2026-12-26T14:22:59+00:00,OK,10,RSS,
+fortinet,Fortinet PSIRT,2026-12-26T14:27:04+00:00,OK,45,RSS,
+enisa,ENISA Publications,2026-12-26T14:23:01+00:00,Partial,4,HTML listing,RSS: HTTPError: HTTP Error 404: Not Found
+securelist,Kaspersky Securelist,2026-12-26T14:23:02+00:00,OK,10,RSS,
+x-mycert,MyCERT on X,2026-12-26T14:23:02+00:00,Watchlist only,0,x,Authorized X API is optional; enable explicitly.
+x-bnm,Bank Negara Malaysia on X,2026-12-26T14:23:02+00:00,Watchlist only,0,x,Authorized X API is optional; enable explicitly.
+x-cisa,CISA Cyber on X,2026-12-26T14:23:02+00:00,Watchlist only,0,x,Authorized X API is optional; enable explicitly.
+x-ncsc,UK NCSC on X,2026-12-26T14:23:02+00:00,Watchlist only,0,x,Authorized X API is optional; enable explicitly.
+x-certeu,CERT-EU on X,2026-12-26T14:23:02+00:00,Watchlist only,0,x,Authorized X API is optional; enable explicitly.
+x-unit42,Unit 42 on X,2026-12-26T14:23:02+00:00,Watchlist only,0,x,Authorized X API is optional; enable explicitly.
+x-talos,Cisco Talos on X,2026-12-26T14:23:02+00:00,Watchlist only,0,x,Authorized X API is optional; enable explicitly.
+x-bleeping,BleepingComputer on X,2026-12-26T14:23:02+00:00,Watchlist only,0,x,Authorized X API is optional; enable explicitly.
+bleeping,BleepingComputer,2026-12-26T14:23:03+00:00,OK,10,RSS,
+securityweek,SecurityWeek,2026-12-26T14:23:06+00:00,OK,7,RSS,
+therecord,The Record / Recorded Future News,2026-12-26T14:23:06+00:00,OK,16,HTML listing,
+checkpoint,Check Point Research,2026-12-26T14:23:07+00:00,OK,15,RSS,
+cloudflare,Cloudflare Security Research,2026-12-26T14:23:12+00:00,OK,8,RSS,
+lowyat,Lowyat.NET,2026-12-26T14:23:13+00:00,Partial,5,HTML listing,RSS: PermissionError: robots.txt disallows collection
+star,The Star Technology,2026-12-26T14:25:49+00:00,No items,0,HTML listing,"No matching records; check listing markup, JS rendering or source filters."
+bernama,BernamaBiz Cybersecurity,2026-12-26T14:23:15+00:00,OK,3,HTML listing,
+eset,ESET WeLiveSecurity,2026-12-26T14:23:17+00:00,OK,4,HTML listing,
+rapid7,Rapid7 Vulnerability Research,2026-12-26T14:25:59+00:00,OK,20,RSS,
+nsrc,National Scam Response Centre (NSRC),2026-12-26T14:26:57+00:00,Reference only,0,reference,Manual lookup resource; no automated extraction configured.
+jpdp-dbn,JPDP Data Breach Notification,2026-12-26T14:26:57+00:00,Reference only,0,reference,Manual lookup resource; no automated extraction configured.
+semakmule,PDRM CCID Semak Mule,2026-12-26T14:26:57+00:00,Reference only,0,reference,Manual lookup resource; no automated extraction configured.
+jpdp,Personal Data Protection Department Malaysia,2026-12-26T14:27:04+00:00,OK,10,HTML listing,

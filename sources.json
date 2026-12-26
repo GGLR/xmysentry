@@ -1,0 +1,814 @@
+[
+  {
+    "id": "nc4",
+    "name": "NC4 Malaysia",
+    "tier": "Government advisory",
+    "region": "Malaysia",
+    "url": "https://www.nc4.gov.my/alertAdvisory?lang=en",
+    "match": "/alertAdvisory-detail/",
+    "mode": "html"
+  },
+  {
+    "id": "mycert",
+    "name": "MyCERT",
+    "tier": "Government advisory",
+    "region": "Malaysia",
+    "url": "https://www.mycert.org.my/portal/advisories?id=431fab9c-d24c-4a27-ba93-e92edafdefa5",
+    "fallback": "https://www.mycert.org.my/portal/",
+    "match": "/portal/(?:advisory|details|articles-content)\\?",
+    "mode": "html"
+  },
+  {
+    "id": "cert-eu",
+    "name": "CERT-EU",
+    "tier": "Government advisory",
+    "region": "Global",
+    "url": "https://cert.europa.eu/publications/security-advisories",
+    "extra": [
+      "https://cert.europa.eu/blog",
+      "https://cert.europa.eu/publications/threat-intelligence"
+    ],
+    "match": "/(?:publications/security-advisories/[0-9]{4}-[0-9]+|publications/threat-intelligence/[^/?#]+|blog/[^/?#]+)",
+    "mode": "auto",
+    "exclude": "/feed|/rss|/page/"
+  },
+  {
+    "id": "cisco",
+    "name": "Cisco PSIRT",
+    "tier": "Vendor advisory",
+    "region": "Global",
+    "url": "https://sec.cloudapps.cisco.com/security/center/publicationListing.x",
+    "feed": "https://sec.cloudapps.cisco.com/security/center/psirtrss20/CiscoSecurityAdvisory.xml",
+    "match": "/CiscoSecurityAdvisory/",
+    "mode": "auto"
+  },
+  {
+    "id": "msrc",
+    "name": "Microsoft MSRC",
+    "tier": "Vendor advisory",
+    "region": "Global",
+    "url": "https://www.microsoft.com/en-us/msrc/blog/",
+    "match": "/msrc/blog/\\d{4}/\\d{2}/[^/?#]+",
+    "mode": "auto",
+    "extra": [
+      "https://msrc.microsoft.com/blog/"
+    ]
+  },
+  {
+    "id": "cve",
+    "name": "CVE Program",
+    "tier": "Official vulnerability record",
+    "region": "Global",
+    "url": "https://www.cve.org/",
+    "mode": "cve",
+    "api": "https://cveawg.mitre.org/api/cve/"
+  },
+  {
+    "id": "canada",
+    "name": "Canadian Centre for Cyber Security",
+    "tier": "Government advisory",
+    "region": "Global",
+    "url": "https://www.cyber.gc.ca/en/alerts-advisories/",
+    "match": "/en/alerts-advisories/[^/?#]+",
+    "mode": "auto",
+    "extra": [
+      "https://www.cyber.gc.ca/en/alerts-advisories"
+    ]
+  },
+  {
+    "id": "crowdstrike",
+    "name": "CrowdStrike",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://www.crowdstrike.com/en-us/blog/",
+    "match": "/en-us/blog/[^/?#]+",
+    "mode": "auto",
+    "exclude": "/category[./]|/tags?/|/page/"
+  },
+  {
+    "id": "thn",
+    "name": "The Hacker News",
+    "tier": "News media",
+    "region": "Global",
+    "url": "https://thehackernews.com/",
+    "feed": "https://feeds.feedburner.com/TheHackersNews",
+    "match": "/[0-9]{4}/[0-9]{2}/[^/?#]+\\.html",
+    "mode": "auto"
+  },
+  {
+    "id": "huntress",
+    "name": "Huntress",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://www.huntress.com/blog",
+    "match": "/blog/[^/?#]+",
+    "mode": "auto"
+  },
+  {
+    "id": "socprime",
+    "name": "SOC Prime",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://socprime.com/blog/",
+    "match": "/blog/[^/?#]+",
+    "mode": "auto"
+  },
+  {
+    "id": "fintech",
+    "name": "Fintech News Malaysia",
+    "tier": "News media",
+    "region": "Malaysia",
+    "url": "https://fintechnews.my/cyber-security/",
+    "feed": "https://fintechnews.my/cyber-security/feed/",
+    "match": "/[0-9]+/[^/?#]+/[^/?#]+",
+    "mode": "auto",
+    "sector": "Finance"
+  },
+  {
+    "id": "borneo",
+    "name": "The Borneo Post",
+    "tier": "News media",
+    "region": "Malaysia",
+    "url": "https://www.theborneopost.com/",
+    "feed": "https://www.theborneopost.com/feed/",
+    "match": "/[0-9]{4}/[0-9]{2}/[0-9]{2}/[^/?#]+",
+    "mode": "auto",
+    "cyber_filter": true
+  },
+  {
+    "id": "esecurity",
+    "name": "eSecurity Planet",
+    "tier": "News media",
+    "region": "Global",
+    "url": "https://www.esecurityplanet.com/news/",
+    "match": "/(?:news|cybersecurity|threats|networks|cloud|endpoint)/[^/?#]+",
+    "mode": "auto"
+  },
+  {
+    "id": "amirul",
+    "name": "Amirul Cyber",
+    "tier": "Independent research",
+    "region": "Malaysia",
+    "url": "https://amirulcyber.com/",
+    "feed": "https://amirulcyber.com/feed/",
+    "match": "/[0-9]{4}/[0-9]{2}/[0-9]{2}/[^/?#]+",
+    "mode": "auto"
+  },
+  {
+    "id": "carnegie",
+    "name": "Carnegie Endowment",
+    "tier": "Research dataset",
+    "region": "Global",
+    "url": "https://carnegieendowment.org/features/fincyber-timeline",
+    "mode": "timeline",
+    "sector": "Finance"
+  },
+  {
+    "id": "itnews",
+    "name": "iTnews",
+    "tier": "News media",
+    "region": "Global",
+    "url": "https://www.itnews.com.au/",
+    "feed": "https://www.itnews.com.au/RSS/rss.ashx",
+    "match": "/news/[^/?#]+-[0-9]+",
+    "mode": "auto",
+    "cyber_filter": true
+  },
+  {
+    "id": "cisa",
+    "name": "CISA KEV",
+    "tier": "Government advisory",
+    "region": "Global",
+    "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+    "feed": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+    "mode": "kev",
+    "mirror": "https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json"
+  },
+  {
+    "id": "nacsa",
+    "name": "NACSA Malaysia",
+    "tier": "Government advisory",
+    "region": "Malaysia",
+    "url": "https://www.nacsa.gov.my/alert.php",
+    "mode": "html",
+    "match": "/alert[^/?#]*\\.php\\?.+",
+    "exclude": "lang=|page=",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "cyber999",
+    "name": "CyberSecurity Malaysia – Cyber999",
+    "tier": "Government advisory",
+    "region": "Malaysia",
+    "url": "https://www.cybersecurity.my/portal-main/advisories",
+    "mode": "html",
+    "match": "/portal-main/advisories-details/[^/?#]+",
+    "extra": [
+      "https://www.cybersecurity.my/portal-main/advisories?frontendpage=advisories&menuslug=&page=2&params=&per-page=4"
+    ],
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "bnm",
+    "name": "Bank Negara Malaysia",
+    "tier": "Regulatory announcement",
+    "region": "Malaysia",
+    "url": "https://www.bnm.gov.my/news/",
+    "mode": "auto",
+    "match": "/(?:en/)?news/[^/?#]+",
+    "sector": "Finance",
+    "cyber_filter": true,
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "sc",
+    "name": "Securities Commission Malaysia",
+    "tier": "Regulatory announcement",
+    "region": "Malaysia",
+    "url": "https://www.sc.com.my/resources/media/media-release",
+    "mode": "auto",
+    "match": "/resources/media/(?:media-release|investor-alert-updates)/[^/?#]+",
+    "sector": "Finance",
+    "cyber_filter": true,
+    "extra": [
+      "https://www.sc.com.my/resources/media/investor-alert-updates"
+    ],
+    "added_in": "MYSENTRY v2",
+    "note": "Public listing metadata, filtered to cyber and fraud topics."
+  },
+  {
+    "id": "abm",
+    "name": "Association of Banks in Malaysia",
+    "tier": "Industry statement",
+    "region": "Malaysia",
+    "url": "https://www.abm.org.my/newsroom/press-releases/",
+    "mode": "auto",
+    "match": "/press-releases/[^/?#]+",
+    "sector": "Finance",
+    "cyber_filter": true,
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "aibim",
+    "name": "AIBIM",
+    "tier": "Industry statement",
+    "region": "Malaysia",
+    "url": "https://aibim.com/press-release",
+    "mode": "table",
+    "match": "\\.pdf(?:\\?|$)",
+    "sector": "Finance",
+    "cyber_filter": true,
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "paynet",
+    "name": "PayNet",
+    "tier": "Industry statement",
+    "region": "Malaysia",
+    "url": "https://paynet.my/about-us/media-centre/press-release.html",
+    "mode": "auto",
+    "match": "/about-us/media-centre/press-release/[^/?#]+\\.html",
+    "sector": "Finance",
+    "cyber_filter": true,
+    "added_in": "MYSENTRY v2",
+    "note": "Public rendered listing metadata; date unknown if absent."
+  },
+  {
+    "id": "bnm-fca",
+    "name": "BNM Financial Consumer Alert List",
+    "tier": "Regulatory announcement",
+    "region": "Malaysia",
+    "url": "https://www.bnm.gov.my/financial-consumer-alert",
+    "mode": "reference",
+    "sector": "Finance",
+    "note": "Official list is a separate lookup resource; no unverified names or URLs imported.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "mas",
+    "name": "Monetary Authority of Singapore",
+    "tier": "Regulatory announcement",
+    "region": "Singapore",
+    "url": "https://www.mas.gov.sg/news?content_type=Media+Releases&page=1",
+    "mode": "auto",
+    "match": "/news/media-releases/\\d{4}/[^/?#]+",
+    "sector": "Finance",
+    "cyber_filter": true,
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "singcert",
+    "name": "Singapore CSA / SingCERT",
+    "tier": "Government advisory",
+    "region": "Singapore",
+    "url": "https://www.csa.gov.sg/alerts-and-advisories/",
+    "mode": "auto",
+    "match": "/alerts-and-advisories/(?:alerts|advisories)/[^/?#]+",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "acsc",
+    "name": "Australian Cyber Security Centre",
+    "tier": "Government advisory",
+    "region": "Australia",
+    "url": "https://www.cyber.gov.au/alerts-and-advisories",
+    "mode": "auto",
+    "match": "/(?:about-us/)?(?:view-all-content/)?(?:alerts-and-advisories|advisories|alerts)/[^/?#]+",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "ncsc-uk",
+    "name": "UK NCSC",
+    "tier": "Government advisory",
+    "region": "United Kingdom",
+    "url": "https://www.ncsc.gov.uk/section/keep-up-to-date/reports-advisories",
+    "mode": "auto",
+    "match": "/(?:news|report|guidance)/[^/?#]+",
+    "feed": "https://www.ncsc.gov.uk/api/1/services/v1/report-rss-feed.xml",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "hkcert",
+    "name": "HKCERT",
+    "tier": "Government advisory",
+    "region": "Hong Kong",
+    "url": "https://www.hkcert.org/security-bulletin",
+    "mode": "auto",
+    "match": "/security-bulletin/[^/?#]+",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "jpcert",
+    "name": "JPCERT/CC",
+    "tier": "Government advisory",
+    "region": "Japan",
+    "url": "https://www.jpcert.or.jp/english/at/",
+    "mode": "auto",
+    "match": "/english/at/(?:\\d{4}/)?[^/?#]+\\.html",
+    "added_in": "MYSENTRY v2",
+    "exclude": "/index\\.html$"
+  },
+  {
+    "id": "cisa-advisories",
+    "name": "CISA Cybersecurity Advisories",
+    "tier": "Government advisory",
+    "region": "United States",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories",
+    "mode": "auto",
+    "match": "/news-events/(?:cybersecurity-advisories|alerts)/[^/?#]+",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "ic3",
+    "name": "FBI IC3 Public Alerts",
+    "tier": "Government advisory",
+    "region": "United States",
+    "url": "https://www.ic3.gov/PSA",
+    "mode": "auto",
+    "match": "/PSA/\\d{4}/PSA\\d+",
+    "cyber_filter": true,
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "certcc",
+    "name": "CERT/CC Vulnerability Notes",
+    "tier": "Government advisory",
+    "region": "United States",
+    "url": "https://kb.cert.org/vuls/",
+    "mode": "auto",
+    "match": "/vuls/id/\\d+",
+    "feed": "https://kb.cert.org/vuls/atomfeed/",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "enisa",
+    "name": "ENISA Publications",
+    "tier": "Government advisory",
+    "region": "European Union",
+    "url": "https://www.enisa.europa.eu/publications",
+    "mode": "auto",
+    "match": "/publications/[^/?#]+",
+    "feed": "https://www.enisa.europa.eu/publications/rss",
+    "cyber_filter": true,
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "nvd",
+    "name": "NIST National Vulnerability Database",
+    "tier": "Official vulnerability record",
+    "region": "United States",
+    "url": "https://nvd.nist.gov/",
+    "mode": "nvd",
+    "api": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+    "note": "Recent published CVEs, capped sample; CVSS from NVD where available.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "epss",
+    "name": "FIRST EPSS",
+    "tier": "Vulnerability enrichment",
+    "region": "Global",
+    "url": "https://www.first.org/epss/",
+    "mode": "epss",
+    "api": "https://api.first.org/data/v1/epss",
+    "note": "Scores for a bounded set of tracked CVEs, not news or confirmed exploitation.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "ghsa",
+    "name": "GitHub Advisory Database",
+    "tier": "Official vulnerability record",
+    "region": "Global",
+    "url": "https://github.com/advisories",
+    "mode": "ghsa",
+    "api": "https://api.github.com/advisories",
+    "note": "Recent GitHub-reviewed software dependency advisories.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "fortinet",
+    "name": "Fortinet PSIRT",
+    "tier": "Vendor advisory",
+    "region": "Global",
+    "url": "https://www.fortiguard.com/psirt",
+    "mode": "auto",
+    "match": "/psirt/(?:FG-IR|FGIR)[^/?#]+",
+    "feed": "https://filestore.fortinet.com/fortiguard/rss/ir.xml",
+    "added_in": "MYSENTRY v2",
+    "allowed_hosts": [
+      "fortiguard.fortinet.com"
+    ]
+  },
+  {
+    "id": "paloalto",
+    "name": "Palo Alto Security Advisories",
+    "tier": "Vendor advisory",
+    "region": "Global",
+    "url": "https://security.paloaltonetworks.com/",
+    "mode": "auto",
+    "match": "/CVE-\\d{4}-\\d+",
+    "feed": "https://security.paloaltonetworks.com/rss.xml",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "ubuntu",
+    "name": "Ubuntu Security Notices",
+    "tier": "Vendor advisory",
+    "region": "Global",
+    "url": "https://ubuntu.com/security/notices",
+    "mode": "auto",
+    "match": "/security/notices/USN-\\d+-\\d+",
+    "feed": "https://ubuntu.com/security/notices/rss.xml",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "redhat",
+    "name": "Red Hat Security Advisories",
+    "tier": "Vendor advisory",
+    "region": "Global",
+    "url": "https://access.redhat.com/security/updates/advisory",
+    "mode": "auto",
+    "match": "/errata/RHSA-\\d{4}:\\d+",
+    "feed": "https://access.redhat.com/security/data/rss/channel.xml",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "ms-threat",
+    "name": "Microsoft Threat Intelligence",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://www.microsoft.com/en-us/security/blog/topic/threat-intelligence/",
+    "mode": "auto",
+    "match": "/en-us/security/blog/\\d{4}/\\d{2}/\\d{2}/[^/?#]+",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "mandiant",
+    "name": "Google Threat Intelligence / Mandiant",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence",
+    "mode": "auto",
+    "match": "/blog/topics/threat-intelligence/[^/?#]+",
+    "feed": "https://cloudblog.withgoogle.com/topics/threat-intelligence/rss/",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "unit42",
+    "name": "Palo Alto Unit 42",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://unit42.paloaltonetworks.com/",
+    "mode": "auto",
+    "match": "^https://unit42\\.paloaltonetworks\\.com/[^/?#]+/?$",
+    "feed": "https://unit42.paloaltonetworks.com/feed/",
+    "exclude": "/(?:category|tag|about|author|page|contact|research|threat-research|feed|subscribe|privacy)[/-]?$",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "talos",
+    "name": "Cisco Talos Intelligence",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://blog.talosintelligence.com/",
+    "mode": "auto",
+    "match": "^https://blog\\.talosintelligence\\.com/[^/?#]+/?$",
+    "feed": "https://blog.talosintelligence.com/rss/",
+    "exclude": "/(?:tag|author|about|page|subscribe|rss|contact|privacy)[/-]?$",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "sans",
+    "name": "SANS Internet Storm Center",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://isc.sans.edu/",
+    "mode": "auto",
+    "match": "/(?:diary|diary\\.html)(?:/|\\?)",
+    "feed": "https://isc.sans.edu/rssfeed.xml",
+    "allowed_hosts": [
+      "isc.sans.edu",
+      "isc.sans.org"
+    ],
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "securelist",
+    "name": "Kaspersky Securelist",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://securelist.com/",
+    "mode": "auto",
+    "match": "/[^/?#]+/\\d{4,}/?",
+    "feed": "https://securelist.com/feed/",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "rapid7",
+    "name": "Rapid7 Vulnerability Research",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://www.rapid7.com/blog/",
+    "mode": "auto",
+    "match": "/(?:blog/post/[^/?#]+|(?:blog/)?\\d{4}/\\d{2}/\\d{2}/[^/?#]+)",
+    "feed": "https://blog.rapid7.com/tag/research/rss/",
+    "allowed_hosts": [
+      "rapid7.com",
+      "blog.rapid7.com"
+    ],
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "checkpoint",
+    "name": "Check Point Research",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://research.checkpoint.com/",
+    "mode": "auto",
+    "match": "/\\d{4}/[^/?#]+",
+    "feed": "https://research.checkpoint.com/feed/",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "eset",
+    "name": "ESET WeLiveSecurity",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://www.welivesecurity.com/en/",
+    "mode": "auto",
+    "match": "/en/[^/?#]+/[^/?#]+",
+    "cyber_filter": true,
+    "exclude": "/company/|/author/|/tag/",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "bleeping",
+    "name": "BleepingComputer",
+    "tier": "News media",
+    "region": "Global",
+    "url": "https://www.bleepingcomputer.com/news/security/",
+    "mode": "auto",
+    "match": "/news/security/[^/?#]+",
+    "feed": "https://www.bleepingcomputer.com/feed/",
+    "cyber_filter": true,
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "securityweek",
+    "name": "SecurityWeek",
+    "tier": "News media",
+    "region": "Global",
+    "url": "https://www.securityweek.com/",
+    "mode": "auto",
+    "match": "^https://www\\.securityweek\\.com/[^/?#]+/?$",
+    "feed": "https://www.securityweek.com/feed/",
+    "cyber_filter": true,
+    "exclude": "/(?:about|category|contact|privacy|subscribe|feed|events)[/-]?$",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "therecord",
+    "name": "The Record / Recorded Future News",
+    "tier": "News media",
+    "region": "Global",
+    "url": "https://therecord.media/",
+    "mode": "auto",
+    "match": "^https://therecord\\.media/[^/?#]+/?$",
+    "cyber_filter": true,
+    "exclude": "/(?:about|category|contact|privacy|subscribe|feed|news|podcast|contributors)[/-]?$",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "cloudflare",
+    "name": "Cloudflare Security Research",
+    "tier": "Security research",
+    "region": "Global",
+    "url": "https://blog.cloudflare.com/tag/security/",
+    "mode": "auto",
+    "match": "^https://blog\\.cloudflare\\.com/[^/?#]+/?$",
+    "feed": "https://blog.cloudflare.com/tag/security/rss/",
+    "cyber_filter": true,
+    "exclude": "/(?:about|tag|author|page|rss|privacy)[/-]?$",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "x-mycert",
+    "name": "MyCERT on X",
+    "tier": "Social signal",
+    "region": "Malaysia",
+    "url": "https://x.com/mycert",
+    "mode": "x",
+    "handle": "mycert",
+    "identity_reference": "https://mycert.org.my/portal/articles-content?id=59b59d8c-6519-4b06-87c7-72a380a4555d&menu=f210fe13-3a27-4b03-9f79-8822e40734f2",
+    "note": "Public-account watchlist; optional authorized X API collection. Identity and account status can change; confirm via original website.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "x-bnm",
+    "name": "Bank Negara Malaysia on X",
+    "tier": "Social signal",
+    "region": "Malaysia",
+    "url": "https://x.com/BNM_official",
+    "mode": "x",
+    "sector": "Finance",
+    "handle": "BNM_official",
+    "identity_reference": "https://x.com/BNM_official",
+    "note": "Public-account watchlist; optional authorized X API collection. Identity and account status can change; confirm via original website.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "x-cisa",
+    "name": "CISA Cyber on X",
+    "tier": "Social signal",
+    "region": "United States",
+    "url": "https://x.com/CISACyber",
+    "mode": "x",
+    "handle": "CISACyber",
+    "identity_reference": "https://www.cisa.gov/sites/default/files/2024-09/JCDC-AI-Cyber-TTX-Social-Media.pdf",
+    "note": "Public-account watchlist; optional authorized X API collection. Identity and account status can change; confirm via original website.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "x-ncsc",
+    "name": "UK NCSC on X",
+    "tier": "Social signal",
+    "region": "United Kingdom",
+    "url": "https://x.com/NCSC",
+    "mode": "x",
+    "handle": "NCSC",
+    "identity_reference": "https://x.com/GCHQ",
+    "note": "Public-account watchlist; optional authorized X API collection. Identity and account status can change; confirm via original website.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "x-certeu",
+    "name": "CERT-EU on X",
+    "tier": "Social signal",
+    "region": "European Union",
+    "url": "https://x.com/certeu",
+    "mode": "x",
+    "handle": "certeu",
+    "identity_reference": "https://cert.europa.eu/static/threat-intelligence/TLP-CLEAR-CERT-EU-1YUA-CyberOps.pdf",
+    "note": "Public-account watchlist; optional authorized X API collection. Identity and account status can change; confirm via original website.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "x-unit42",
+    "name": "Unit 42 on X",
+    "tier": "Social signal",
+    "region": "Global",
+    "url": "https://x.com/Unit42_Intel",
+    "mode": "x",
+    "handle": "Unit42_Intel",
+    "identity_reference": "https://x.com/Unit42_Intel",
+    "note": "Public-account watchlist; optional authorized X API collection. Identity and account status can change; confirm via original website.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "x-talos",
+    "name": "Cisco Talos on X",
+    "tier": "Social signal",
+    "region": "Global",
+    "url": "https://x.com/TalosSecurity",
+    "mode": "x",
+    "handle": "TalosSecurity",
+    "identity_reference": "https://x.com/TalosSecurity",
+    "note": "Public-account watchlist; optional authorized X API collection. Identity and account status can change; confirm via original website.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "x-bleeping",
+    "name": "BleepingComputer on X",
+    "tier": "Social signal",
+    "region": "Global",
+    "url": "https://x.com/BleepinComputer",
+    "mode": "x",
+    "handle": "BleepinComputer",
+    "identity_reference": "https://x.com/BleepinComputer",
+    "note": "Public-account watchlist; optional authorized X API collection. Identity and account status can change; confirm via original website.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "lowyat",
+    "name": "Lowyat.NET",
+    "tier": "News media",
+    "region": "Malaysia",
+    "url": "https://www.lowyat.net/",
+    "feed": "https://www.lowyat.net/feed/",
+    "mode": "auto",
+    "match": "/\\d{4}/\\d+/[^/?#]+",
+    "cyber_filter": true,
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "star",
+    "name": "The Star Technology",
+    "tier": "News media",
+    "region": "Malaysia",
+    "url": "https://www.thestar.com.my/tech/tech-news",
+    "mode": "auto",
+    "match": "/(?:tech/tech-news|news/nation|business/business-news|news/world)/\\d{4}/\\d{2}/\\d{2}/[^/?#]+",
+    "cyber_filter": true,
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "bernama",
+    "name": "BernamaBiz Cybersecurity",
+    "tier": "News media",
+    "region": "Malaysia",
+    "url": "https://web27.bernama.com/bernamabiz/search.php?submit=cari&terms=cybersecurity",
+    "mode": "html",
+    "match": "/(?:bernamabiz/)?news\\.php\\?id=\\d+",
+    "cyber_filter": true,
+    "allowed_hosts": [
+      "bernama.com",
+      "web27.bernama.com"
+    ],
+    "sector": "Finance",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "jpdp",
+    "name": "Personal Data Protection Department Malaysia",
+    "tier": "Regulatory announcement",
+    "region": "Malaysia",
+    "url": "https://www.pdp.gov.my/pengumuman/",
+    "mode": "auto",
+    "match": "^https://www\\.pdp\\.gov\\.my/[^/?#]+(?:/[^/?#]+)*/?$",
+    "cyber_filter": true,
+    "exclude": "/category/|/tag/|/page/|/wp-content/|/pengumuman/?$",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "jpdp-dbn",
+    "name": "JPDP Data Breach Notification",
+    "tier": "Regulatory announcement",
+    "region": "Malaysia",
+    "url": "https://www.pdp.gov.my/lapor-dbn/",
+    "mode": "reference",
+    "note": "Official reporting information. Do not submit incident or personal data through MYSENTRY.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "nsrc",
+    "name": "National Scam Response Centre (NSRC)",
+    "tier": "Government advisory",
+    "region": "Malaysia",
+    "url": "https://nfcc.jpm.gov.my/index.php/en/about-nsrc",
+    "mode": "reference",
+    "sector": "Finance",
+    "note": "Official fraud-response information; no personal details collected.",
+    "added_in": "MYSENTRY v2"
+  },
+  {
+    "id": "semakmule",
+    "name": "PDRM CCID Semak Mule",
+    "tier": "Government advisory",
+    "region": "Malaysia",
+    "url": "https://www.malaysia.gov.my/en/topics/portal-semakan-akaun-scammer",
+    "mode": "reference",
+    "sector": "Finance",
+    "note": "Manual official verification link only: no bulk queries, bank account or phone data collected.",
+    "added_in": "MYSENTRY v2"
+  }
+]

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MYSENTRY public-source cybersecurity intelligence dashboard, Malaysia-focused threat monitoring, CVE intelligence and source coverage.">
+  <meta name="theme-color" content="#0b1624">
+  <title>MYSENTRY | Cyber intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mysentry-mark.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="MYSENTRY overview"><img src="./assets/mysentry-logo.svg" alt="MYSENTRY"></a>
+      <div class="section-label">Intelligence</div>
+      <nav id="nav" aria-label="Main navigation"></nav>
+      <div class="side-bottom">
+        <div id="side-health" class="side-health"></div>
+        <div class="side-disclaimer">Public-source decision support.<br>No private incident or customer data.</div>
+      </div>
+    </aside>
+    <div class="workbench">
+      <header class="topbar">
+        <div class="topbar-left"><button id="menu-toggle" class="icon-button mobile-only" type="button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button><span class="breadcrumb">MYSENTRY <span>/</span> <span id="breadcrumb-current">Overview</span></span></div>
+        <div class="topbar-right"><span id="snapshot-badge" class="snapshot-badge">Loading snapshot</span><button id="reload" class="button secondary" type="button"><span class="refresh-icon" aria-hidden="true">↻</span> Reload data</button></div>
+      </header>
+      <main id="content" tabindex="-1">
+        <div id="status" role="status" aria-live="polite"></div>
+        <div id="page-heading" class="page-heading"></div>
+        <section id="global-filters" class="filters panel" aria-label="Intelligence filters">
+          <div class="filter-top">
+            <div class="filter-search"><label for="query">Search intelligence</label><div class="input-icon"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="CVE, malware, bank, IIS…" autocomplete="off"></div></div>
+            <div><label for="period">Publication date</label><select id="period"><option value="all">All dates</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div>
+            <div><label for="publisher">Publisher</label><select id="publisher"><option value="">All publishers</option></select></div>
+            <div><label for="priority">Triage priority</label><select id="priority"><option value="">All priorities</option><option>Review now</option><option>High attention</option><option>Monitor</option><option>Informational</option></select></div>
+            <button class="button subtle" id="reset" type="button">Reset filters</button>
+          </div>
+          <div class="filter-bottom">
+            <label class="check"><input type="checkbox" id="history"> Include historical incidents</label>
+            <label class="check"><input type="checkbox" id="social"> Include social signals</label>
+            <label class="check"><input type="checkbox" id="unverified"> Include user-supplied references</label>
+            <span id="filter-total" class="filter-total"></span>
+          </div>
+        </section>
+        <section id="page" aria-labelledby="page-title" aria-live="polite"><div class="loading">Loading public intelligence…</div></section>
+        <footer>Records are source references, not confirmed incidents. Triage priority is not a regulatory risk rating or CVSS severity. <a href="#sources">View source provenance.</a></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-head"><h2 id="detail-title">Intelligence evidence</h2><button id="close-dialog" class="icon-button" aria-label="Close details" type="button">×</button></div><div id="detail-body"></div></dialog>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

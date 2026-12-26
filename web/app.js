@@ -1,4 +1,4 @@
-import {PRIORITIES,PRIORITY_COLORS,OFFICIAL,list,clean,unique,isMalaysia,filterRecords,cveCount,countsBy,byDate,byPriority,cveGroups,timeline,getSourceRows,TECH,matchTechnology,safeURL,csvText} from './model.js';
+import {PRIORITIES,PRIORITY_COLORS,OFFICIAL,list,clean,unique,isMalaysia,filterRecords,cveCount,countsBy,byDate,byPriority,cveGroups,timeline,getSourceRows,TECH,matchTechnology,safeURL,csvText,cutoffDays,validDate,dayKey} from './model.js';
 const $=id=>document.getElementById(id);
 const num=n=>new Intl.NumberFormat('en-MY').format(n);
 const stamp=s=>{if(!s)return '—';const d=new Date(s);return Number.isNaN(+d)?s:new Intl.DateTimeFormat('en-MY',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kuala_Lumpur'}).format(d)+' MYT'};
@@ -24,7 +24,7 @@ const routes=[
  ['global','Global Intelligence','Global intelligence','International public-source intelligence: news, sanctions, FATF jurisdictions, and source monitoring.']
 ];
 let data={records:[],health:[],updated_at:''},sources=[],ready=false,route='overview',topic='',tech=new Set(['Microsoft IIS','Windows Server','Cisco']),keyword='',sourceSearch='',sourceGroup='',sourceStatus='',searchTimer;
-let globalData=null,globalReady=false,globalTab='overview',globalLoading=false;
+let globalData=null,globalReady=false,globalTab='overview',globalLoading=false,globalQuery='',globalPeriod='all';
 const page=$('page');
 function icon(id){const s=svg('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});s.append(svg('path',{d:paths[id]}));let span=E('span','nav-icon');span.append(s);return span}
 for(const [id,label] of routes){const a=E('a','nav-link');a.href='#'+id;a.dataset.route=id;a.append(icon(id),E('span','',label));$('nav').append(a)}
@@ -132,9 +132,22 @@ async function ensureGlobal(){
 function globalPage(){
  if(!globalReady){page.replaceChildren(E('div','loading','Loading global intelligence…'));ensureGlobal();return;}
  const gd=globalData||{};
- const news=gd.news||[], sanctions=gd.sanctions||[], changes=gd.sanctions_changes||[], fatf=gd.fatf_jurisdictions||[], fatfHistory=gd.fatf_jurisdiction_history||[], srcs=gd.sources||[], meta=gd.meta||{};
+ const newsAll=gd.news||[], sanctionsAll=gd.sanctions||[], changesAll=gd.sanctions_changes||[], fatfAll=gd.fatf_jurisdictions||[], fatfHistoryAll=gd.fatf_jurisdiction_history||[], srcsAll=gd.sources||[], meta=gd.meta||{};
+ const cut=globalPeriod!=='all'?cutoffDays(globalPeriod):null;
+ const dateOk=v=>!cut||validDate(v)&&v>=cut&&v<=dayKey();
+ const q=globalQuery.trim().toLowerCase();
+ const qOk=r=>!q||[r.headline,r.name,r.source,r.org,r.country,r.region,r.primary_category,r.ref_number,r.change_type,r.status,r.jurisdiction,r.summary,r.function].map(clean).join(' ').toLowerCase().includes(q);
+ const news=newsAll.filter(r=>qOk(r)&&dateOk(r.published_date));
+ const sanctions=sanctionsAll.filter(r=>qOk(r));
+ const changes=changesAll.filter(r=>qOk(r)&&dateOk(r.update_date));
+ const fatf=fatfAll.filter(r=>qOk(r)&&dateOk(r.statement_date));
+ const fatfHistory=fatfHistoryAll.filter(r=>qOk(r));
+ const srcs=srcsAll.filter(r=>qOk(r));
  const tabs=['overview','news','sanctions','changes','fatf','sources','coverage','method'];
  const labels={'overview':'Overview','news':'News','sanctions':'Sanctions','changes':'Sanctions changes','fatf':'FATF jurisdictions','sources':'Source monitor','coverage':'Coverage','method':'Data & method'};
+ const controls=E('div','controls-row');
+ controls.append(field('Search global intelligence',input(globalQuery,'CVE, country, source…',v=>{globalQuery=v;render();})),field('Date',selector([['all','All dates'],['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days']],globalPeriod,v=>{globalPeriod=v;render();})),B('Reset',()=>{globalQuery='';globalPeriod='all';render();}));
+ page.append(controls);
  const bar=E('div','controls-row');
  for(const t of tabs){const b=E('button',t===globalTab?'button':'button secondary',labels[t]);b.onclick=()=>{globalTab=t;render();};bar.append(b);}
  page.append(bar);
@@ -177,7 +190,7 @@ function render(){
  document.title='MYSENTRY | '+meta[1];
  for(const n of $('nav').children){const active=n.dataset.route===route;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')}
  const header=E('div'),h=E('h1','',meta[2]);h.id='page-title';header.append(h,E('p','',meta[3]));const aside=E('div','heading-aside');aside.append(E('strong','','PUBLIC INTELLIGENCE'),E('div','','Malaysia · Global'));$('page-heading').replaceChildren(header,aside);
- $('global-filters').hidden=route==='sources';
+ $('global-filters').hidden=route==='sources'||route==='global';
  if(!ready){page.replaceChildren(E('div','loading','Loading public intelligence…'));return}
  const rows=filterRecords(data.records,filters(),route);$('filter-total').textContent=num(rows.length)+' of '+num(data.records.length)+' retained records';page.replaceChildren();pages[route](rows);
 }

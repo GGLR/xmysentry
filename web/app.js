@@ -139,3 +139,17 @@ async function load(){
  finally{$('reload').disabled=false}
 }
 route=currentRoute();render();$('reload').onclick=load;load();
+$('trigger').onclick=()=>{
+  const pass=prompt('Passphrase to start the collector:');
+  if(pass===null)return;
+  $('status').replaceChildren();
+  $('trigger').disabled=true;
+  fetch('/api/trigger',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({passphrase:pass})})
+    .then(r=>r.json().catch(()=>({ok:false,error:'Unexpected response from the trigger service.'})))
+    .then(j=>{
+      $('trigger').disabled=false;
+      if(j&&j.ok)$('status').append(notice('Collector workflow started. The site updates after the run commits and Vercel deploys.'));
+      else $('status').append(notice('Could not start collector: '+((j&&j.error)||'unknown error'),'error'));
+    })
+    .catch(e=>{$('trigger').disabled=false;$('status').append(notice('Could not reach the trigger service: '+e.message,'error'))});
+};

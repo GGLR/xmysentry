@@ -30,3 +30,5 @@ dialog{background:var(--bg);color:var(--text);border:1px solid var(--line);width
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 [hidden]{display:none!important}
+
+.topbar-right{flex-wrap:wrap}

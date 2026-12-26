@@ -29,6 +29,16 @@ The bundled snapshot is the existing 26 December 2026 collection: 1,063 retained
 
 Optional custom domain: use Vercel Project Settings → Domains to connect a domain you own.
 
+### On-demand collector trigger
+
+The **Run collector** button asks for a passphrase, then calls a Vercel serverless function that dispatches the `refresh.yml` workflow (the same scheduled collection). It does not scrape from the browser. After the workflow commits a new snapshot, Vercel redeploys; use **Reload data** to refresh the view.
+
+Required Vercel environment variables (server-side only, never in the static bundle):
+- `GH_TRIGGER_TOKEN` — fine-grained GitHub token with **Actions: Read and write** (and Metadata read) on `GGLR/xmysentry`.
+- `TRIGGER_PASSPHRASE` — a strong shared passphrase required before a run is dispatched.
+
+Set them in Vercel → Project Settings → Environment Variables for Production/Preview, then redeploy. Without them the button returns a "not configured" error. The passphrase is a shared secret, so treat it like a credential; the workflow's concurrency setting limits overlapping runs.
+
 Vercel documentation: [Build configuration](https://vercel.com/docs/project-configuration), [Deploy hooks](https://vercel.com/docs/deploy-hooks), [Git deployments](https://vercel.com/docs/git).
 
 ## Run locally

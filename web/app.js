@@ -24,7 +24,7 @@ const routes=[
  ['global','Global Intelligence','Global intelligence','International public-source intelligence: news, sanctions, FATF jurisdictions, and source monitoring.']
 ];
 let data={records:[],health:[],updated_at:''},sources=[],ready=false,route='overview',topic='',tech=new Set(['Microsoft IIS','Windows Server','Cisco']),keyword='',sourceSearch='',sourceGroup='',sourceStatus='',searchTimer;
-let globalData=null,globalReady=false,globalTab='overview',globalLoading=false,globalQuery='',globalPeriod='all';
+let globalData=null,globalReady=false,globalTab='overview',globalLoading=false,globalQuery='',globalPeriod='all',globalOrg='',globalCategory='';
 const page=$('page');
 function icon(id){const s=svg('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});s.append(svg('path',{d:paths[id]}));let span=E('span','nav-icon');span.append(s);return span}
 for(const [id,label] of routes){const a=E('a','nav-link');a.href='#'+id;a.dataset.route=id;a.append(icon(id),E('span','',label));$('nav').append(a)}
@@ -137,16 +137,20 @@ function globalPage(){
  const dateOk=v=>!cut||validDate(v)&&v>=cut&&v<=dayKey();
  const q=globalQuery.trim().toLowerCase();
  const qOk=r=>!q||[r.headline,r.name,r.source,r.org,r.country,r.region,r.primary_category,r.ref_number,r.change_type,r.status,r.jurisdiction,r.summary,r.function].map(clean).join(' ').toLowerCase().includes(q);
- const news=newsAll.filter(r=>qOk(r)&&dateOk(r.published_date));
- const sanctions=sanctionsAll.filter(r=>qOk(r));
- const changes=changesAll.filter(r=>qOk(r)&&dateOk(r.update_date));
- const fatf=fatfAll.filter(r=>qOk(r)&&dateOk(r.statement_date));
- const fatfHistory=fatfHistoryAll.filter(r=>qOk(r));
- const srcs=srcsAll.filter(r=>qOk(r));
+ const orgOk=r=>!globalOrg||r.org===globalOrg||r.source===globalOrg;
+ const catOk=r=>!globalCategory||r.primary_category===globalCategory;
+ const news=newsAll.filter(r=>qOk(r)&&orgOk(r)&&catOk(r)&&dateOk(r.published_date));
+ const sanctions=sanctionsAll.filter(r=>qOk(r)&&orgOk(r));
+ const changes=changesAll.filter(r=>qOk(r)&&orgOk(r)&&dateOk(r.update_date));
+ const fatf=fatfAll.filter(r=>qOk(r)&&orgOk(r)&&dateOk(r.statement_date));
+ const fatfHistory=fatfHistoryAll.filter(r=>qOk(r)&&orgOk(r));
+ const srcs=srcsAll.filter(r=>qOk(r)&&(!globalOrg||r.org===globalOrg||r.source===globalOrg));
  const tabs=['overview','news','sanctions','changes','fatf','sources','coverage','method'];
  const labels={'overview':'Overview','news':'News','sanctions':'Sanctions','changes':'Sanctions changes','fatf':'FATF jurisdictions','sources':'Source monitor','coverage':'Coverage','method':'Data & method'};
  const controls=E('div','controls-row');
- controls.append(field('Search global intelligence',input(globalQuery,'CVE, country, source…',v=>{globalQuery=v;render();})),field('Date',selector([['all','All dates'],['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days']],globalPeriod,v=>{globalPeriod=v;render();})),B('Reset',()=>{globalQuery='';globalPeriod='all';render();}));
+ const orgs=unique([...newsAll.map(r=>r.org),...srcsAll.map(r=>r.org),...srcsAll.map(r=>r.source)]).filter(Boolean).sort();
+ const cats=unique(newsAll.map(r=>r.primary_category)).filter(Boolean).sort();
+ controls.append(field('Search global intelligence',input(globalQuery,'CVE, country, source…',v=>{globalQuery=v;render();})),field('Organisation',selector([['', 'All organisations'],...orgs],globalOrg,v=>{globalOrg=v;render();})),field('News category',selector([['', 'All categories'],...cats],globalCategory,v=>{globalCategory=v;render();})),field('Date',selector([['all','All dates'],['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days']],globalPeriod,v=>{globalPeriod=v;render();})),B('Reset',()=>{globalQuery='';globalOrg='';globalCategory='';globalPeriod='all';render();}));
  page.append(controls);
  const bar=E('div','controls-row');
  for(const t of tabs){const b=E('button',t===globalTab?'button':'button secondary',labels[t]);b.onclick=()=>{globalTab=t;render();};bar.append(b);}

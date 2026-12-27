@@ -24,8 +24,6 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           npm test
-      - name: Sync latest repository state
-        run: git pull --rebase origin main
       - name: Collect public web sources
         run: python collector.py
       - name: Collect global public intelligence

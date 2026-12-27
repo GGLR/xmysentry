@@ -58,6 +58,16 @@ class OfacActionsTests(unittest.TestCase):
         self.assertEqual((rows[0]['published_date'], rows[0]['primary_category']), ('2026-12-15', 'Sanctions'))
         self.assertTrue(rows[0]['cyber_relevance'] and rows[0]['aml_cft_relevance'])
 
+    def test_categories_follow_shared_rules_then_ofac_type(self):
+        def category(title, kind, label):
+            return gc.parse_ofac_actions(json.dumps([{'title': title, 'date': '2026-12-01', 'url': '/recent-actions/x/',
+                                                      'category': kind, 'category_label': label}]).encode(), self.source)[0]
+        self.assertEqual(category('Notice', 'regulations-and-guidance', 'Regulations and Guidance')['primary_category'], 'Regulatory Developments')
+        licence = category('Issuance of Iran-related General License', 'general-licenses', 'General Licenses')
+        self.assertEqual(licence['primary_category'], 'Regulatory Developments')
+        self.assertEqual(licence['secondary_tags'], ['Sanctions', 'AML/CFT'])
+        self.assertEqual(category('Settlement Agreement', 'enforcement-actions', 'Enforcement Actions')['primary_category'], 'Sanctions')
+
     def test_rejects_invalid_index(self):
         for bad in (b'<html>', b'{}', b'[]'):
             with self.assertRaises(gc.FetchError):

@@ -610,13 +610,12 @@ def parse_ofac_actions(blob, source, limit=MAX_ITEMS):
             continue
         seen.add(canonical(link))
         row = make_news(source, _strip_html(item['title']), link, date_of(item['date']), _strip_html(item.get('category_label')))
-        # Every OFAC action concerns sanctions; keep the keyword category as a tag.
-        tags = [row['primary_category'], *row['secondary_tags']]
-        row.update(
-            source_type='JSON', collection_method='JSON index', primary_category='Sanctions',
-            secondary_tags=[tag for tag in dict.fromkeys(tags) if tag not in ('Sanctions', 'General Intelligence')],
-            aml_cft_relevance=True,
-            classification_reason='OFAC Recent Actions are categorised as Sanctions; secondary tags from keyword matches.')
+        row.update(source_type='JSON', collection_method='JSON index', aml_cft_relevance=True)
+        # Shared keyword rules decide the category; OFAC's own label is used only when none match.
+        if row['primary_category'] == 'General Intelligence':
+            row['primary_category'] = 'Regulatory Developments' if item.get('category') == 'general-licenses' else 'Sanctions'
+            row['classification_reason'] = 'No category keyword match; category assigned from the OFAC action type.'
+        row['secondary_tags'] = [tag for tag in dict.fromkeys([*row['secondary_tags'], 'Sanctions', 'AML/CFT']) if tag != row['primary_category']]
         out.append(row)
         if len(out) >= limit:
             break

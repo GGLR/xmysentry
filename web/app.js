@@ -157,7 +157,7 @@ function globalPage(){
  page.append(bar);
  if(globalTab==='overview'){
   const countries=new Set(news.map(r=>r.country).filter(Boolean));
-  page.append(metrics([['News records',news.length,'Retained global news','teal'],['Sanctions records',sanctions.length,'UN consolidated list','rose'],['Sanctions changes',changes.length,'Detected updates','amber'],['FATF jurisdictions',fatf.length,'Monitored statements','blue'],['AML/CFT relevant',news.filter(r=>r.aml_cft_relevance).length,'News records','teal'],['Cyber relevant',news.filter(r=>r.cyber_relevance).length,'News records','blue'],['Countries mentioned',countries.size,'News records','amber'],['Sources tracked',srcs.length,'Source monitor','teal'],['Manual references',srcs.filter(s=>s.status==='GREY').length,'Manual or blocked','rose']]));
+  page.append(metrics([['News records',news.length,'Retained global news','teal'],['Sanctions records',sanctions.length,'UN consolidated list','rose'],['Sanctions changes',changes.length,'Detected updates','amber'],['AML/CFT relevant',news.filter(r=>r.aml_cft_relevance).length,'News records','teal'],['Cyber relevant',news.filter(r=>r.cyber_relevance).length,'News records','blue'],['Countries mentioned',countries.size,'News records','amber'],['Sources tracked',srcs.length,'Source monitor','teal'],['Manual references',srcs.filter(s=>s.status==='GREY').length,'Manual or blocked','rose']]));
   const p1=panel('News by category','Primary classification',chartBars(countsBy(news,r=>r.primary_category).slice(0,10)));
   const p2=panel('Daily publication trend','News records by publication date',activity(news));
   const p3=panel('Records by source organisation','Source org counts',chartBars(countsBy(news,r=>r.org).slice(0,8)));

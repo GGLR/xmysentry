@@ -194,6 +194,8 @@ function render(){
  $('global-filters').hidden=route==='sources'||route==='global';
  $('reload').hidden=route==='global';
  $('trigger').hidden=route==='global';
+ $('reload').style.display=route==='global'?'none':'';
+ $('trigger').style.display=route==='global'?'none':'';
  if(!ready){page.replaceChildren(E('div','loading','Loading public intelligence…'));return}
  const rows=filterRecords(data.records,filters(),route);$('filter-total').textContent=num(rows.length)+' of '+num(data.records.length)+' retained records';page.replaceChildren();pages[route](rows);
 }

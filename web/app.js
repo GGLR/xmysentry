@@ -192,6 +192,8 @@ function render(){
  for(const n of $('nav').children){const active=n.dataset.route===route;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')}
  const header=E('div'),h=E('h1','',meta[2]);h.id='page-title';header.append(h,E('p','',meta[3]));const aside=E('div','heading-aside');aside.append(E('strong','','PUBLIC INTELLIGENCE'),E('div','','Malaysia · Global'));$('page-heading').replaceChildren(header,aside);
  $('global-filters').hidden=route==='sources'||route==='global';
+ $('reload').hidden=route==='global';
+ $('trigger').hidden=route==='global';
  if(!ready){page.replaceChildren(E('div','loading','Loading public intelligence…'));return}
  const rows=filterRecords(data.records,filters(),route);$('filter-total').textContent=num(rows.length)+' of '+num(data.records.length)+' retained records';page.replaceChildren();pages[route](rows);
 }

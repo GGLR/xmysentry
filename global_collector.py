@@ -876,9 +876,6 @@ def refresh():
         if not total and not monitor.get('last_success') and monitor.get('status') == 'AMBER':
             monitor['note'] = 'No new records returned; previous data retained.'
         monitor_rows.append(monitor)
-    for source_id, previous in previous_monitor.items():
-        if not any(row['source_id'] == source_id for row in monitor_rows):
-            monitor_rows.append(previous)
 
     _write(OUT / 'news.json', news)
     if all_sanctions:

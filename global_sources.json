@@ -70,42 +70,6 @@
     "note": "Prioritise Malaysia/ASEAN, scam centres, cyber fraud, underground banking, trafficking, laundering and regional organised crime."
   },
   {
-    "id": "fatf-news",
-    "name": "FATF — News",
-    "org": "Financial Action Task Force",
-    "method": "html",
-    "priority": "Critical",
-    "url": "https://www.fatf-gafi.org/en/the-fatf/news.html",
-    "tier": "Official",
-    "region": "Global",
-    "note": "Announcements, statements, plenary outcomes, regulatory developments, typologies and AML/CFT/CPF updates. No undocumented APIs. Collection blocked by robots.txt; manual reference only.",
-    "manual": true
-  },
-  {
-    "id": "fatf-publications",
-    "name": "FATF — Publications",
-    "org": "Financial Action Task Force",
-    "method": "html",
-    "priority": "High",
-    "url": "https://www.fatf-gafi.org/en/publications.html",
-    "tier": "Official",
-    "region": "Global",
-    "note": "Publication metadata and links. Manual Reference if automated HTML collection is unavailable. Collection blocked by robots.txt; manual reference only.",
-    "manual": true
-  },
-  {
-    "id": "fatf-jurisdictions",
-    "name": "FATF — Monitored Jurisdictions",
-    "org": "Financial Action Task Force",
-    "method": "fatf_jurisdictions",
-    "priority": "Critical",
-    "url": "https://www.fatf-gafi.org/en/publications/High-risk-and-other-monitored-jurisdictions.html",
-    "tier": "Official",
-    "region": "Global",
-    "note": "High-risk/call-for-action and increased-monitoring statements, additions/removals and dates. Maintain history; do not derive from media or keyword risk scores. Collection blocked by robots.txt; manual reference only.",
-    "manual": true
-  },
-  {
     "id": "interpol",
     "name": "INTERPOL — News and Events",
     "org": "International Criminal Police Organization",

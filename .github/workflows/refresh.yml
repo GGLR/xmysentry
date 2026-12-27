@@ -24,6 +24,8 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           npm test
+      - name: Sync latest repository state
+        run: git pull --rebase origin main
       - name: Collect public web sources
         run: python collector.py
       - name: Collect global public intelligence
@@ -33,9 +35,6 @@ jobs:
       - name: Commit snapshot
         id: commit
         run: |
-          git stash
-          git pull --rebase origin main
-          git stash pop
           git config user.name "mysentry[bot]"
           git config user.email "mysentry[bot]@users.noreply.github.com"
           git add data/snapshot.json data/global

@@ -12,7 +12,8 @@ const paths={
  vulnerabilities:'M12 22C4 18 3 14 3 5l9-3 9 3c0 9-1 13-9 17z M12 7v5 M12 16h.01',
  finance:'M3 9l9-6 9 6 M4 10h16 M6 12v6 M12 12v6 M18 12v6 M3 21h18',
  technology:'M4 4h16v12H4z M8 20h8 M12 16v4',
- feed:'M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5'
+ feed:'M4 4h16v16H4z M8 8h8 M8 12h8 M8 16h5',
+ global:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20 M2 12h20 M12 2c3 3 5 6.5 5 10s-2 7-5 10 M12 2c-3 3-5 6.5-5 10s2 7 5 10'
 };
 const routes=[
  ['overview','Overview','Cyber intelligence overview','A consolidated view of public advisories, vulnerabilities and emerging cybersecurity reporting.'],
@@ -21,7 +22,7 @@ const routes=[
  ['finance','Financial Sector','Financial sector watch','Cybersecurity intelligence relevant to banks, payments, money services and financial institutions.'],
  ['technology','Technology Watch','Technology watch','Match public intelligence to your technology keywords. Matches are not evidence that your environment is affected.'],
  ['feed','Threat Feed','Threat intelligence feed','Browse public-source references with dates, provenance and review priorities.'],
- ['global','Global Intelligence','Global intelligence','International public-source intelligence: news, sanctions, FATF jurisdictions, and source monitoring.']
+ ['global','Global Intelligence','Global intelligence','International public-source intelligence: news, sanctions, and source monitoring.']
 ];
 let data={records:[],health:[],updated_at:''},sources=[],ready=false,route='overview',topic='',tech=new Set(['Microsoft IIS','Windows Server','Cisco']),keyword='',sourceSearch='',sourceGroup='',sourceStatus='',searchTimer;
 let globalData=null,globalReady=false,globalTab='overview',globalLoading=false,globalQuery='',globalPeriod='all',globalOrg='',globalCategory='';

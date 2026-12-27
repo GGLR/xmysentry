@@ -19,6 +19,14 @@ from urllib.robotparser import RobotFileParser
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
+try:
+    from db.neon import (upsert_news, upsert_sanctions, upsert_ofac, upsert_monitor,
+                         upsert_fatf, upsert_meta, fetch_news, fetch_sanctions, fetch_ofac,
+                         fetch_monitor, fetch_meta)
+    NEON_AVAILABLE = True
+except Exception:
+    NEON_AVAILABLE = False
+
 from collector import Page, date_of
 from intel import ROOT, canonical, now
 
@@ -960,6 +968,20 @@ def refresh():
         _write(OUT / 'fatf_jurisdictions.json', fatf_current)
         _write(OUT / 'fatf_jurisdiction_history.json', fatf_history)
     _write(OUT / 'sources.json', monitor_rows)
+    if NEON_AVAILABLE:
+        try:
+            upsert_news(news)
+            if all_sanctions or sanctions:
+                upsert_sanctions(sanctions)
+            if ofac:
+                upsert_ofac(ofac)
+            if all_fatf or previous_fatf_current or previous_fatf_history:
+                upsert_fatf(fatf_current)
+            upsert_monitor(monitor_rows)
+            upsert_meta(meta)
+            print('Neon DB: upserted news=%d sanctions=%d ofac=%d sources=%d' % (len(news), len(sanctions), len(ofac), len(monitor_rows)), flush=True)
+        except Exception as exc:
+            print('Neon DB upsert failed: %s' % str(exc)[:200], flush=True)
     today = datetime.now(timezone.utc).date().isoformat()
     last_seven = (datetime.now(timezone.utc).date() - timedelta(days=7)).isoformat()
     countries = {row.get('country') for row in news if row.get('country')}

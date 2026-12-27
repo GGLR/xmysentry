@@ -129,11 +129,46 @@ async function ensureGlobal(){
  if(globalReady||globalLoading)return;
  globalLoading=true;
  try{
-  const files=['meta.json','news.json','sanctions.json','sanctions_changes.json','fatf_jurisdictions.json','fatf_jurisdiction_history.json','sources.json'];
+  const [metaRes,newsRes,sanctionsRes,sourcesRes] = await Promise.all([
+   fetch('/api/global/meta',{cache:'no-store'}),
+   fetch('/api/global/news',{cache:'no-store'}),
+   fetch('/api/global/sanctions',{cache:'no-store'}),
+   fetch('/api/global/sources',{cache:'no-store'})
+  ]);
+  const meta = metaRes.ok ? await metaRes.json() : null;
+  const news = newsRes.ok ? await newsRes.json() : [];
+  const sanctions = sanctionsRes.ok ? await sanctionsRes.json() : [];
+  const sources = sourcesRes.ok ? await sourcesRes.json() : [];
+  if(meta&&Array.isArray(news)&&Array.isArray(sanctions)&&Array.isArray(sources)){
+   globalData={
+    meta: meta || {},
+    news: news,
+    sanctions: sanctions,
+    sanctions_changes: [],
+    ofac: [],
+    fatf_jurisdictions: [],
+    fatf_jurisdiction_history: [],
+    sources: sources
+   };
+   globalReady=true;
+  }else{
+   throw Error('API incomplete, falling back to static files');
+  }
+ }catch(e){
+  const files=['meta.json','news.json','sanctions.json','sources.json'];
   const results=await Promise.all(files.map(f=>fetch('./data/global/'+f,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));
-  globalData=Object.fromEntries(files.map((f,i)=>[f.replace('.json',''),results[i]]));
+  globalData={
+   meta: results[0]||{},
+   news: Array.isArray(results[1])?results[1]:[],
+   sanctions: Array.isArray(results[2])?results[2]:[],
+   sanctions_changes: [],
+   ofac: [],
+   fatf_jurisdictions: [],
+   fatf_jurisdiction_history: [],
+   sources: Array.isArray(results[3])?results[3]:[]
+  };
   globalReady=true;
- }catch(e){globalData={meta:null};}
+ }
  finally{globalLoading=false;render();}
 }
 // The OFAC list is several MB, so it is fetched only when its tab is first opened.
@@ -141,7 +176,7 @@ async function ensureOfac(){
  if(ofacState!=='idle')return;
  ofacState='loading';
  try{
-  const r=await fetch('./data/global/ofac.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
+  const r=await fetch('/api/global/ofac',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
   const rows=await r.json();if(!Array.isArray(rows))throw Error('Invalid OFAC data');
   ofacRows=rows;ofacState='ready';
  }catch(e){ofacState='error';}

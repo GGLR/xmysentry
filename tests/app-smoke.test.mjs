@@ -29,7 +29,8 @@ test('all eight routes render with retained snapshot, search, CVE evidence and s
  const ofac=[{ref_number:'1',name:'DOE, John',entity_type:'Individual',program:'SDGT',remarks:'DOB 1970'},{ref_number:'2',name:'ACME LTD',entity_type:'Entity',program:'CUBA',remarks:''}];
  let ofacFetches=0;
  globalThis.fetch=async url=>{
-  if(url.endsWith('/global/ofac.json')){ofacFetches++;return ofacFetches===1?{ok:false,status:503}:{ok:true,json:async()=>ofac};}
+  if(url==='/api/global/ofac'){ofacFetches++;return ofacFetches===1?{ok:false,status:503}:{ok:true,json:async()=>ofac};}
+  if(url.startsWith('/api/global/')){const name=url.split('/').pop()+'.json';return {ok:true,json:async()=>JSON.parse(await readFile(new URL('../data/global/'+name,import.meta.url),'utf8'))};}
   const file=url.includes('/global/')?'../data/global/'+url.split('/').pop():url.endsWith('snapshot.json')?'../data/snapshot.json':'../sources.json';
   return {ok:true,json:async()=>JSON.parse(await readFile(new URL(file,import.meta.url),'utf8'))};
  };

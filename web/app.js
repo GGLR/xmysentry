@@ -145,7 +145,7 @@ function globalPage(){
  const fatf=fatfAll.filter(r=>qOk(r)&&orgOk(r)&&dateOk(r.statement_date));
  const fatfHistory=fatfHistoryAll.filter(r=>qOk(r)&&orgOk(r));
  const srcs=srcsAll.filter(r=>qOk(r)&&(!globalOrg||r.org===globalOrg||r.source===globalOrg));
- const tabs=['overview','news','sanctions','changes','fatf','sources','coverage','method'];
+ const tabs=['overview','news','sanctions','changes','fatf','coverage'];
  const labels={'overview':'Overview','news':'News','sanctions':'Sanctions','changes':'Sanctions changes','fatf':'FATF jurisdictions','sources':'Source monitor','coverage':'Coverage','method':'Data & method'};
  const controls=E('div','controls-row');
  const orgs=unique([...newsAll.map(r=>r.org),...srcsAll.map(r=>r.org),...srcsAll.map(r=>r.source)]).filter(Boolean).sort();

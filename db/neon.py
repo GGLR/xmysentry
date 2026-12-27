@@ -21,11 +21,9 @@ def _connect():
 
 
 def _exec_many(conn, sql, rows, cols):
-    """Upsert rows into a table. sql is an INSERT ... ON CONFLICT ... template
-    with %s placeholders for cols. rows is a list of dicts."""
     cur = conn.cursor()
-    for row in rows:
-        cur.execute(sql, [row.get(c) for c in cols])
+    params = [[row.get(c) for c in cols] for row in rows]
+    cur.executemany(sql, params)
     conn.commit()
 
 
@@ -179,7 +177,6 @@ def upsert_meta(meta):
 
 
 def fetch_all(table, limit=None):
-    """Read all rows from a table as list of dicts."""
     import json
     conn = _connect()
     try:
@@ -218,5 +215,3 @@ def fetch_meta():
         return dict(zip(cols, row)) if row else None
     finally:
         conn.close()
-EOF
-echo "neon.py created"

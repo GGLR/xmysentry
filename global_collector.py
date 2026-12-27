@@ -968,26 +968,12 @@ def refresh():
         _write(OUT / 'fatf_jurisdictions.json', fatf_current)
         _write(OUT / 'fatf_jurisdiction_history.json', fatf_history)
     _write(OUT / 'sources.json', monitor_rows)
-    if NEON_AVAILABLE:
-        try:
-            upsert_news(news)
-            if all_sanctions or sanctions:
-                upsert_sanctions(sanctions)
-            if ofac:
-                upsert_ofac(ofac)
-            if all_fatf or previous_fatf_current or previous_fatf_history:
-                upsert_fatf(fatf_current)
-            upsert_monitor(monitor_rows)
-            upsert_meta(meta)
-            print('Neon DB: upserted news=%d sanctions=%d ofac=%d sources=%d' % (len(news), len(sanctions), len(ofac), len(monitor_rows)), flush=True)
-        except Exception as exc:
-            print('Neon DB upsert failed: %s' % str(exc)[:200], flush=True)
     today = datetime.now(timezone.utc).date().isoformat()
     last_seven = (datetime.now(timezone.utc).date() - timedelta(days=7)).isoformat()
     countries = {row.get('country') for row in news if row.get('country')}
     meta = {
         'updated_at': now(),
-        'next_refresh': 'Every 3 hours at :17 UTC (FATF/jurisdiction runs daily)',
+        'next_refresh': 'Hourly at :03, :15, :38, :45 UTC via cron-job.org',
         'counts': {
             'news_total': len(news),
             'today': sum(1 for row in news if row.get('published_date') == today),
@@ -1006,6 +992,20 @@ def refresh():
         'collector': 'global_collector.py',
         'notes': 'Public-source collection only; no APIs or API keys. Unknown publication dates remain unknown. Country mention counts are not country risk ratings.',
     }
+    if NEON_AVAILABLE:
+        try:
+            upsert_news(news)
+            if all_sanctions or sanctions:
+                upsert_sanctions(sanctions)
+            if ofac:
+                upsert_ofac(ofac)
+            if all_fatf or previous_fatf_current or previous_fatf_history:
+                upsert_fatf(fatf_current)
+            upsert_monitor(monitor_rows)
+            upsert_meta(meta)
+            print('Neon DB: upserted news=%d sanctions=%d ofac=%d sources=%d' % (len(news), len(sanctions), len(ofac), len(monitor_rows)), flush=True)
+        except Exception as exc:
+            print('Neon DB upsert failed: %s' % str(exc)[:200], flush=True)
     _write(OUT / 'meta.json', meta)
     return meta
 

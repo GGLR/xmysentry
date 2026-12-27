@@ -26,6 +26,7 @@ const routes=[
 ];
 let data={records:[],health:[],updated_at:''},sources=[],ready=false,route='overview',topic='',tech=new Set(['Microsoft IIS','Windows Server','Cisco']),keyword='',sourceSearch='',sourceGroup='',sourceStatus='',searchTimer;
 let globalData=null,globalReady=false,globalTab='overview',globalLoading=false,globalQuery='',globalPeriod='all',globalOrg='',globalCategory='';
+let malaysiaTopic='';
 let ofacRows=null,ofacState='idle';
 const page=$('page');
 function icon(id){const s=svg('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});s.append(svg('path',{d:paths[id]}));let span=E('span','nav-icon');span.append(s);return span}
@@ -38,7 +39,7 @@ window.addEventListener('hashchange',()=>{if(location.hash==='#content')return;r
 function filters(){return {query:$('query').value,period:$('period').value,publisher:$('publisher').value,priority:$('priority').value,history:$('history').checked,unverified:$('unverified').checked}}
 for(const id of ['period','publisher','priority','history','unverified'])$(id).addEventListener('change',render);
 $('query').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,160)});
-$('reset').onclick=()=>{for(const id of ['query','publisher','priority'])$(id).value='';$('period').value='all';for(const id of ['history','unverified'])$(id).checked=false;topic='';render()};
+$('reset').onclick=()=>{for(const id of ['query','publisher','priority'])$(id).value='';$('period').value='all';for(const id of ['history','unverified'])$(id).checked=false;topic='';malaysiaTopic='';render()};
 $('close-dialog').onclick=()=>$('detail-dialog').close();
 function notice(text,tone=''){const n=E('div','notice '+tone);n.append(E('span','dot '+(tone==='warning'?'amber':tone==='error'?'red':'')),E('span','',text));return n}
 function metrics(items){const grid=E('div','metric-grid'+(items.length<=3?' three':''));for(const [label,value,note,tone] of items){const box=E('div','metric tone-'+(tone||'neutral'));box.append(E('div','metric-label',label),E('div','metric-value',typeof value==='number'?num(value):value),E('div','metric-note',note));grid.append(box)}return grid}
@@ -85,7 +86,11 @@ function overview(rows){
  page.append(grid(p1,p2),recordsTable('Priority review queue','Review now and high-attention references; open original publications for context.',attention(rows),{limit:8}),grid(panel('Top publishers','References in current view',chartBars(countsBy(rows,r=>r.source).slice(0,7))),panel('Source health','Last recorded collection results.',chartBars(countsBy(health,h=>h.status)))));
 }
 function malaysia(rows){
- const rel=rows.filter(isMalaysia),mentions=rel.filter(r=>r.malaysia),publishers=rel.filter(r=>r.malaysia_publisher),official=rel.filter(r=>OFFICIAL.has(r.tier));
+ const local=rows.filter(isMalaysia),counts=countsBy(local,r=>list(r.topics));
+ // Keep the chosen topic listed even when other filters leave it with no records.
+ if(malaysiaTopic&&!counts.some(([t])=>t===malaysiaTopic))counts.push([malaysiaTopic,0]);
+ const controls=E('div','controls-row');controls.append(field('Search by topic',selector([['','All topics ('+num(local.length)+')'],...counts.map(([t,n])=>[t,t+' ('+num(n)+')'])],malaysiaTopic,v=>{malaysiaTopic=v;render()})));page.append(controls);
+ const rel=malaysiaTopic?local.filter(r=>list(r.topics).includes(malaysiaTopic)):local,mentions=rel.filter(r=>r.malaysia),publishers=rel.filter(r=>r.malaysia_publisher),official=rel.filter(r=>OFFICIAL.has(r.tier));
  page.append(metrics([['Local intelligence',rel.length,'Malaysia-related or publisher','teal'],['Malaysia mentions',mentions.length,'Content flags','amber'],['Local publisher',publishers.length,'May cover global events','blue'],['Government / regulatory / vendor',official.length,'Source classification','teal'],['Review now',rel.filter(r=>r.priority==='Review now').length,'Review priority','rose']]));
  page.append(notice('Local publisher and Malaysia mentions are separate indicators, not confirmation of a Malaysian incident.'),grid(panel('Malaysia topics','Number of references per topic',chartBars(countsBy(rel,r=>r.topics).slice(0,7))),panel('Local triage','Review priority profile',priorities(rel))),recordsTable('Malaysia intelligence','Official, research and media references, sorted by review priority.',rel.sort(byPriority)));
 }

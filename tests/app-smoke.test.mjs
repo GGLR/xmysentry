@@ -61,6 +61,14 @@ test('all eight routes render with retained snapshot, search, CVE evidence and s
  assert.ok(walk(page).some(n=>n.textContent==='DOE, John'));
  assert.ok(!walk(page).some(n=>n.textContent==='ACME LTD'));
  assert.equal(ofacFetches,2);
+ location.hash='#malaysia';winEvents.hashchange();
+ const topicSelect=()=>walk(page).find(n=>n.tagName==='select');
+ const total=()=>Number(walk(page).find(n=>n.className==='metric-value').textContent.replace(/,/g,''));
+ const all=total(),choice=topicSelect().options.at(-1),expected=Number(choice.textContent.match(/\((\d+)\)$/)[1]);
+ assert.ok(expected>0&&expected<all);
+ topicSelect().value=choice.value;topicSelect().onchange();
+ assert.equal(total(),expected);assert.equal(topicSelect().value,choice.value);
+ ids.get('reset').onclick();assert.equal(total(),all);assert.equal(topicSelect().value,'');
  location.hash='#feed';winEvents.hashchange();ids.get('query').value=' IIS ';ids.get('priority').events.change();
  assert.ok(walk(page).some(n=>n.className==='news-title'&&n.textContent));
  ids.get('reset').onclick();assert.equal(ids.get('query').value,'');

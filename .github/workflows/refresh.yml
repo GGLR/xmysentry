@@ -2,6 +2,7 @@ name: Refresh MYSENTRY public intelligence
 on:
   schedule:
     - cron: '3,38 * * * *'
+    - cron: '15,45 * * * *'
   workflow_dispatch:
 permissions:
   contents: write

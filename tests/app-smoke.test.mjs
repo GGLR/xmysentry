@@ -26,7 +26,13 @@ test('all eight routes render with retained snapshot, search, CVE evidence and s
  globalThis.document={getElementById:id=>{assert.ok(ids.has(id),'Missing element: '+id);return ids.get(id)},createElement:t=>new NodeStub(t),createElementNS:(_,t)=>new NodeStub(t)};
  globalThis.window={addEventListener:(k,fn)=>winEvents[k]=fn};
  globalThis.location={hash:'#overview'};
- globalThis.fetch=async url=>({ok:true,json:async()=>JSON.parse(await readFile(new URL(url.endsWith('snapshot.json')?'../data/snapshot.json':'../sources.json',import.meta.url),'utf8'))});
+ const ofac=[{ref_number:'1',name:'DOE, John',entity_type:'Individual',program:'SDGT',remarks:'DOB 1970'},{ref_number:'2',name:'ACME LTD',entity_type:'Entity',program:'CUBA',remarks:''}];
+ let ofacFetches=0;
+ globalThis.fetch=async url=>{
+  if(url.endsWith('/global/ofac.json')){ofacFetches++;return ofacFetches===1?{ok:false,status:503}:{ok:true,json:async()=>ofac};}
+  const file=url.includes('/global/')?'../data/global/'+url.split('/').pop():url.endsWith('snapshot.json')?'../data/snapshot.json':'../sources.json';
+  return {ok:true,json:async()=>JSON.parse(await readFile(new URL(file,import.meta.url),'utf8'))};
+ };
  await import('../web/app.js');
  // Explicit reload waits for both document promises and verifies rendering.
  await ids.get('reload').onclick();
@@ -43,6 +49,18 @@ test('all eight routes render with retained snapshot, search, CVE evidence and s
    ids.get('close-dialog').onclick();
   }
  }
+ const button=text=>walk(page).find(n=>n.tagName==='button'&&n.textContent===text);
+ const until=async check=>{for(let i=0;i<200&&!check();i++)await new Promise(r=>setTimeout(r,10));assert.ok(check(),'Timed out');};
+ await until(()=>button('OFAC'));
+ const tabs=walk(page).filter(n=>n.tagName==='button').map(n=>n.textContent);
+ assert.equal(tabs.indexOf('OFAC'),tabs.indexOf('Sanctions')+1);
+ assert.equal(ofacFetches,0,'OFAC list must load lazily');
+ button('OFAC').onclick();await until(()=>button('Retry'));
+ button('Retry').events.click();await until(()=>walk(page).some(n=>n.textContent==='DOE, John'));
+ const search=walk(page).find(n=>n.tagName==='input');search.value='john doe';search.onchange();
+ assert.ok(walk(page).some(n=>n.textContent==='DOE, John'));
+ assert.ok(!walk(page).some(n=>n.textContent==='ACME LTD'));
+ assert.equal(ofacFetches,2);
  location.hash='#feed';winEvents.hashchange();ids.get('query').value=' IIS ';ids.get('priority').events.change();
  assert.ok(walk(page).some(n=>n.className==='news-title'&&n.textContent));
  ids.get('reset').onclick();assert.equal(ids.get('query').value,'');

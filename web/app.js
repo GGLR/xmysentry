@@ -26,6 +26,7 @@ const routes=[
 ];
 let data={records:[],health:[],updated_at:''},sources=[],ready=false,route='overview',topic='',tech=new Set(['Microsoft IIS','Windows Server','Cisco']),keyword='',sourceSearch='',sourceGroup='',sourceStatus='',searchTimer;
 let globalData=null,globalReady=false,globalTab='overview',globalLoading=false,globalQuery='',globalPeriod='all',globalOrg='',globalCategory='';
+let ofacRows=null,ofacState='idle';
 const page=$('page');
 function icon(id){const s=svg('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});s.append(svg('path',{d:paths[id]}));let span=E('span','nav-icon');span.append(s);return span}
 for(const [id,label] of routes){const a=E('a','nav-link');a.href='#'+id;a.dataset.route=id;a.append(icon(id),E('span','',label));$('nav').append(a)}
@@ -130,6 +131,27 @@ async function ensureGlobal(){
  }catch(e){globalData={meta:null};}
  finally{globalLoading=false;render();}
 }
+// The OFAC list is several MB, so it is fetched only when its tab is first opened.
+async function ensureOfac(){
+ if(ofacState!=='idle')return;
+ ofacState='loading';
+ try{
+  const r=await fetch('./data/global/ofac.json',{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
+  const rows=await r.json();if(!Array.isArray(rows))throw Error('Invalid OFAC data');
+  ofacRows=rows;ofacState='ready';
+ }catch(e){ofacState='error';}
+ if(route==='global'&&globalTab==='ofac')render();
+}
+function ofacTab(terms,srcs){
+ if(ofacState==='error'){page.append(notice('The OFAC list could not be loaded.','error'),B('Retry',()=>{ofacState='idle';render();}));return;}
+ if(ofacState!=='ready'){page.append(E('div','loading','Loading OFAC list…'));ensureOfac();return;}
+ const src=srcs.find(s=>s.source_id==='ofac-sdn');
+ const orgMatch=!globalOrg||['US Treasury OFAC','OFAC Specially Designated Nationals List'].includes(globalOrg);
+ // Names are stored as "LAST, First", so match every search term in any order.
+ const rows=orgMatch?ofacRows.filter(r=>{const text=[r.ref_number,r.name,r.entity_type,r.program,r.title,r.vessel_flag,r.remarks].map(clean).join(' ').toLowerCase();return terms.every(t=>text.includes(t));}):[];
+ const cols=[{label:'OFAC ID',get:r=>r.ref_number},{label:'Name',get:r=>r.name},{label:'Type',get:r=>r.entity_type},{label:'Program',get:r=>r.program},{label:'Title',get:r=>r.title},{label:'Remarks',get:r=>r.remarks}];
+ page.append(notice('Primary SDN list only; the non-SDN list and separate alias and address files are not included. Reference use only, not a substitute for formal sanctions screening.','warning'),A('Official OFAC sanctions search','https://sanctionssearch.ofac.treas.gov/'),table('OFAC SDN list','US Treasury Specially Designated Nationals and Blocked Persons'+(src&&src.last_success?' · Last fetched: '+stamp(src.last_success):''),rows,cols,{fields:[{key:'ref_number',label:'OFAC ID'},{key:'name',label:'Name'},{key:'entity_type',label:'Type'},{key:'program',label:'Program'},{key:'title',label:'Title'},{key:'vessel_flag',label:'Vessel flag'},{key:'remarks',label:'Remarks'}],file:'MYSENTRY_ofac_sdn.csv'}));
+}
 function globalPage(){
  if(!globalReady){page.replaceChildren(E('div','loading','Loading global intelligence…'));ensureGlobal();return;}
  const gd=globalData||{};
@@ -146,8 +168,8 @@ function globalPage(){
  const fatf=fatfAll.filter(r=>qOk(r)&&orgOk(r)&&dateOk(r.statement_date));
  const fatfHistory=fatfHistoryAll.filter(r=>qOk(r)&&orgOk(r));
  const srcs=srcsAll.filter(r=>qOk(r)&&(!globalOrg||r.org===globalOrg||r.source===globalOrg));
- const tabs=['overview','news','sanctions','changes','coverage'];
- const labels={'overview':'Overview','news':'News','sanctions':'Sanctions','changes':'Sanctions changes','fatf':'FATF jurisdictions','sources':'Source monitor','coverage':'Coverage','method':'Data & method'};
+ const tabs=['overview','news','sanctions','ofac','changes','coverage'];
+ const labels={'overview':'Overview','news':'News','sanctions':'Sanctions','ofac':'OFAC','changes':'Sanctions changes','fatf':'FATF jurisdictions','sources':'Source monitor','coverage':'Coverage','method':'Data & method'};
  const controls=E('div','controls-row');
  const orgs=unique([...newsAll.map(r=>r.org),...srcsAll.map(r=>r.org),...srcsAll.map(r=>r.source)]).filter(Boolean).sort();
  const cats=unique(newsAll.map(r=>r.primary_category)).filter(Boolean).sort();
@@ -172,7 +194,9 @@ function globalPage(){
  } else if(globalTab==='sanctions'){
   const cols=[{label:'Reference',get:r=>r.ref_number||'—'},{label:'Name',get:r=>r.name},{label:'Type',get:r=>r.entity_type},{label:'Country',get:r=>r.country||'—'},{label:'Region',get:r=>r.region},{label:'List',get:r=>r.function||'—'}];
   page.append(table('Sanctions records','UN consolidated list records',sanctions,cols,{fields:[{key:'ref_number',label:'Reference'},{key:'name',label:'Name'},{key:'entity_type',label:'Type'},{key:'country',label:'Country'},{key:'region',label:'Region'},{key:'url',label:'Source URL'}],file:'MYSENTRY_sanctions.csv'}));
- } else if(globalTab==='changes'){
+ } else if(globalTab==='ofac'){
+   ofacTab(q.split(/\s+/).filter(Boolean),srcsAll);
+  } else if(globalTab==='changes'){
   const cols=[{label:'Date',get:r=>r.update_date||'—'},{label:'Type',get:r=>r.change_type},{label:'Reference',get:r=>r.ref_number||'—'},{label:'Regime',get:r=>r.regime},{label:'Summary',get:r=>r.summary}];
   page.append(table('Sanctions changes','Detected list updates',changes,cols,{fields:[{key:'update_date',label:'Date'},{key:'change_type',label:'Type'},{key:'ref_number',label:'Reference'},{key:'regime',label:'Regime'},{key:'official_url',label:'URL'}],file:'MYSENTRY_sanctions_changes.csv'}));
  } else if(globalTab==='sources'){

@@ -47,6 +47,17 @@
     "note": "Parse individual/entity listings. Diff by permanent reference number. Never replace a valid dataset with empty/invalid XML."
   },
   {
+    "id": "ofac-sdn",
+    "name": "OFAC Specially Designated Nationals List",
+    "org": "US Treasury OFAC",
+    "method": "csv_ofac",
+    "priority": "Critical",
+    "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
+    "tier": "Official",
+    "region": "Global",
+    "note": "Primary SDN list only; separate alias, address and non-SDN files are not collected. Each valid download replaces the list so delisted names are removed."
+  },
+  {
     "id": "unodc-press",
     "name": "UNODC — Global Press Releases",
     "org": "United Nations Office on Drugs and Crime",

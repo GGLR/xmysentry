@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('../',import.meta.url));
 const snapshot=JSON.parse(await readFile(path.join(root,'data/snapshot.json'),'utf8'));
 const sources=JSON.parse(await readFile(path.join(root,'sources.json'),'utf8'));
 const globalDir=path.join(root,'data','global');
-const globalFiles=['news.json','sanctions.json','sanctions_changes.json','fatf_jurisdictions.json','fatf_jurisdiction_history.json','sources.json','meta.json'];
+const globalFiles=['news.json','sanctions.json','ofac.json','sanctions_changes.json','fatf_jurisdictions.json','fatf_jurisdiction_history.json','sources.json','meta.json'];
 const globalData={};
 for (const file of globalFiles) {
   const full=path.join(globalDir,file);

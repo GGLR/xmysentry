@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import csv
 import gzip
 import hashlib
 import html as htmlmod
+import io
 import json
 import re
 import time
@@ -565,6 +567,32 @@ def parse_sanctions_xml(blob, source):
     return records
 
 
+def parse_ofac_csv(blob):
+    """Parse OFAC's headerless SDN.CSV; reject anything that is not a complete file."""
+    text = blob.decode('utf-8-sig', 'replace').rstrip()
+    # OFAC ends the file with a DOS EOF marker; its absence means a truncated download.
+    if not text.endswith('\x1a'):
+        raise FetchError('OFAC CSV is incomplete (end-of-file marker missing)')
+    records = []
+    for row in csv.reader(io.StringIO(text[:-1], newline='')):
+        if not row:
+            continue
+        if len(row) != 12 or not row[0].strip().isdigit():
+            raise FetchError('Unexpected OFAC CSV format')
+        uid, name, kind, program, title, _, _, _, _, flag, _, remarks = (
+            '' if value.strip() == '-0-' else ' '.join(value.split()) for value in row)
+        # No per-row timestamps: an unchanged list must produce an unchanged file.
+        records.append({
+            'id': 'ofac:' + uid, 'ref_number': uid, 'name': name,
+            'entity_type': kind.capitalize() or 'Entity',
+            'program': program.replace('] [', '; '), 'title': title,
+            'vessel_flag': flag, 'remarks': remarks,
+        })
+    if not records:
+        raise FetchError('No valid OFAC records in CSV')
+    return records
+
+
 def parse_fatf_jurisdictions(blob, source, limit=200):
     doc = Page()
     doc.feed(blob.decode('utf-8', 'replace'))
@@ -665,11 +693,11 @@ def discover_feeds(blob, base, source, limit=MAX_FEEDS):
 
 def collect_source(source):
     started = now()
-    result = {'news': [], 'sanctions': [], 'changes': [], 'fatf': [], 'fatf_history': [], 'monitor': None}
+    result = {'news': [], 'sanctions': [], 'ofac': [], 'changes': [], 'fatf': [], 'fatf_history': [], 'monitor': None}
     if source.get('manual'):
         result['monitor'] = dict(source_id=source['id'], source=source['name'], org=source['org'], url=source.get('url', ''), method='Manual Reference', priority=source.get('priority', 'High'), status='GREY', last_attempted=started, last_success=None, total_collected=0, new_records=0, duplicates_excluded=0, latest_error='Manual lookup resource; no automated collection configured.', next_refresh='Daily', manual_reason='Manual Reference', note='No automated collection configured.')
         return result
-    news, sanctions, changes, fatf, history, errors, methods = [], [], [], [], [], [], []
+    news, sanctions, ofac, changes, fatf, history, errors, methods = [], [], [], [], [], [], [], []
 
     def fetch(url):
         return fetch_bytes(url)
@@ -693,6 +721,13 @@ def collect_source(source):
             methods.append('XML download')
         except Exception as exc:
             errors.append(f'XML download: {type(exc).__name__}: {str(exc)[:200]}')
+    elif method == 'csv_ofac':
+        try:
+            blob, final, _, _ = fetch(source['url'])
+            ofac.extend(parse_ofac_csv(blob))
+            methods.append('CSV download')
+        except Exception as exc:
+            errors.append(f'CSV download: {type(exc).__name__}: {str(exc)[:200]}')
     elif method == 'rss_html_table':
         rss_blob = html_blob = None
         try:
@@ -740,7 +775,7 @@ def collect_source(source):
                 separator = '&' if '?' in source['url'] else '?'
                 collect_news(source['url'] + separator + source['paginate']['param'] + '=' + str(page), parse_html_listing, f'HTML page {page}')
 
-    total_items = len(news) + len(sanctions) + len(changes) + len(fatf)
+    total_items = len(news) + len(sanctions) + len(ofac) + len(changes) + len(fatf)
     if total_items:
         status = 'AMBER' if errors else 'GREEN'
         note = '; '.join(errors[:2]) if errors else ''
@@ -750,6 +785,7 @@ def collect_source(source):
         monitor = dict(source_id=source['id'], source=source['name'], org=source['org'], url=source.get('url', ''), method=', '.join(sorted(set(methods))) or source['method'], priority=source.get('priority', 'High'), status=status, last_attempted=now(), last_success=None, total_collected=0, new_records=0, duplicates_excluded=0, latest_error='; '.join(errors[:2]) or 'No usable records found; check markup, filters or JS rendering.', next_refresh='Every 3 hours', note='Partial collection; previous data retained.' if errors else 'No new records returned; previous data retained.')
     result['news'] = news
     result['sanctions'] = sanctions
+    result['ofac'] = ofac
     result['changes'] = changes
     result['fatf'] = fatf
     result['fatf_history'] = fatf
@@ -817,12 +853,13 @@ def _id_set(rows):
     return {row.get('id') for row in rows if row.get('id')}
 
 
-def _monitor_counts(source_id, result, previous_news, previous_sanctions, previous_changes, previous_fatf):
+def _monitor_counts(source_id, result, previous_news, previous_sanctions, previous_changes, previous_fatf, previous_ofac=()):
     previous = {'news': _id_set(previous_news), 'sanctions': _id_set(previous_sanctions),
-                'changes': _id_set(previous_changes), 'fatf': _id_set(previous_fatf)}
+                'changes': _id_set(previous_changes), 'fatf': _id_set(previous_fatf),
+                'ofac': _id_set(previous_ofac)}
     total = 0
     new = 0
-    for key in ('news', 'sanctions', 'changes', 'fatf'):
+    for key in ('news', 'sanctions', 'ofac', 'changes', 'fatf'):
         for row in result.get(key, []):
             total += 1
             if row.get('id') not in previous[key]:
@@ -834,6 +871,7 @@ def refresh():
     OUT.mkdir(parents=True, exist_ok=True)
     previous_news = _load(OUT / 'news.json', [])
     previous_sanctions = _load(OUT / 'sanctions.json', [])
+    previous_ofac = _load(OUT / 'ofac.json', [])
     previous_changes = _load(OUT / 'sanctions_changes.json', [])
     previous_fatf_current = _load(OUT / 'fatf_jurisdictions.json', [])
     previous_fatf_history = _load(OUT / 'fatf_jurisdiction_history.json', [])
@@ -859,6 +897,7 @@ def refresh():
 
     news = _merge_news(previous_news, all_news)
     sanctions = _merge_sanctions(previous_sanctions, all_sanctions) if all_sanctions else previous_sanctions
+    ofac = next((r['ofac'] for r in results_by_source.values() if r.get('ofac')), previous_ofac)
     changes = _merge_changes(previous_changes, all_changes)
     fatf_current = _merge_fatf_current(previous_fatf_current, all_fatf)
     fatf_history = _merge_fatf_history(previous_fatf_history, all_fatf)
@@ -867,7 +906,7 @@ def refresh():
         if monitor is None:
             continue
         result = results_by_source.get(monitor['source_id'], {})
-        total, new, duplicates = _monitor_counts(monitor['source_id'], result, previous_news, previous_sanctions, previous_changes, previous_fatf_current)
+        total, new, duplicates = _monitor_counts(monitor['source_id'], result, previous_news, previous_sanctions, previous_changes, previous_fatf_current, previous_ofac)
         monitor['total_collected'] = total
         monitor['new_records'] = new
         monitor['duplicates_excluded'] = duplicates
@@ -880,6 +919,8 @@ def refresh():
     _write(OUT / 'news.json', news)
     if all_sanctions:
         _write(OUT / 'sanctions.json', sanctions)
+    if ofac:
+        _write(OUT / 'ofac.json', ofac)
     if all_changes or previous_changes:
         _write(OUT / 'sanctions_changes.json', changes)
     if all_fatf or previous_fatf_current or previous_fatf_history:
@@ -900,6 +941,7 @@ def refresh():
             'cyber': sum(1 for row in news if row.get('cyber_relevance')),
             'countries': len(countries),
             'sanctions': len(sanctions),
+            'ofac': len(ofac),
             'sanctions_changes': len(changes),
             'fatf_jurisdictions': len(fatf_current),
             'sources': len(monitor_rows),

@@ -1,21 +1,21 @@
 {
-  "updated_at": "2026-12-27T05:41:26+00:00",
+  "updated_at": "2026-12-27T06:02:08+00:00",
   "next_refresh": "Every 3 hours at :17 UTC (FATF/jurisdiction runs daily)",
   "counts": {
-    "news_total": 313,
+    "news_total": 333,
     "today": 0,
-    "last7": 38,
+    "last7": 40,
     "aml_cft": 141,
-    "cyber": 29,
-    "countries": 15,
+    "cyber": 31,
+    "countries": 18,
     "sanctions": 1009,
     "ofac": 19635,
     "sanctions_changes": 0,
     "fatf_jurisdictions": 0,
-    "sources": 13,
+    "sources": 15,
     "manual_references": 4
   },
-  "latest_success": "2026-12-27T05:41:15+00:00",
+  "latest_success": "2026-12-27T06:02:08+00:00",
   "collector": "global_collector.py",
   "notes": "Public-source collection only; no APIs or API keys. Unknown publication dates remain unknown. Country mention counts are not country risk ratings."
 }

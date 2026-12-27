@@ -131,6 +131,28 @@
     "manual": true
   },
   {
+    "id": "gnet-insights",
+    "name": "GNET — Insights",
+    "org": "Global Network on Extremism and Technology",
+    "method": "rss",
+    "priority": "High",
+    "url": "https://gnet-research.org/feed/",
+    "tier": "Research",
+    "region": "Global",
+    "note": "Public RSS feed of research articles on extremism and technology; the feed carries the latest 10 items and older items are retained once collected."
+  },
+  {
+    "id": "gifct-news",
+    "name": "GIFCT — News",
+    "org": "Global Internet Forum to Counter Terrorism",
+    "method": "rss",
+    "priority": "High",
+    "url": "https://gifct.org/feed/",
+    "tier": "Industry body",
+    "region": "Global",
+    "note": "Public RSS feed of incident responses and organisation news; the feed carries the latest 10 items and older items are retained once collected."
+  },
+  {
     "id": "un-ga",
     "name": "UN General Assembly",
     "org": "United Nations",

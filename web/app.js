@@ -145,7 +145,7 @@ function globalPage(){
  const fatf=fatfAll.filter(r=>qOk(r)&&orgOk(r)&&dateOk(r.statement_date));
  const fatfHistory=fatfHistoryAll.filter(r=>qOk(r)&&orgOk(r));
  const srcs=srcsAll.filter(r=>qOk(r)&&(!globalOrg||r.org===globalOrg||r.source===globalOrg));
- const tabs=['overview','news','sanctions','changes','fatf','coverage'];
+ const tabs=['overview','news','sanctions','changes','coverage'];
  const labels={'overview':'Overview','news':'News','sanctions':'Sanctions','changes':'Sanctions changes','fatf':'FATF jurisdictions','sources':'Source monitor','coverage':'Coverage','method':'Data & method'};
  const controls=E('div','controls-row');
  const orgs=unique([...newsAll.map(r=>r.org),...srcsAll.map(r=>r.org),...srcsAll.map(r=>r.source)]).filter(Boolean).sort();
@@ -174,10 +174,6 @@ function globalPage(){
  } else if(globalTab==='changes'){
   const cols=[{label:'Date',get:r=>r.update_date||'—'},{label:'Type',get:r=>r.change_type},{label:'Reference',get:r=>r.ref_number||'—'},{label:'Regime',get:r=>r.regime},{label:'Summary',get:r=>r.summary}];
   page.append(table('Sanctions changes','Detected list updates',changes,cols,{fields:[{key:'update_date',label:'Date'},{key:'change_type',label:'Type'},{key:'ref_number',label:'Reference'},{key:'regime',label:'Regime'},{key:'official_url',label:'URL'}],file:'MYSENTRY_sanctions_changes.csv'}));
- } else if(globalTab==='fatf'){
-  const cols=[{label:'Jurisdiction',get:r=>r.jurisdiction},{label:'Status',get:r=>r.status},{label:'Statement date',get:r=>r.statement_date||'—'},{label:'URL',get:r=>A(r.statement_url||r.source,r.statement_url||r.source,'outside-link')}];
-  page.append(table('FATF jurisdictions','Monitored jurisdiction statements',fatf,cols,{fields:[{key:'jurisdiction',label:'Jurisdiction'},{key:'status',label:'Status'},{key:'statement_date',label:'Date'},{key:'statement_url',label:'URL'}],file:'MYSENTRY_fatf.csv'}));
-  page.append(panel('FATF history','Retained jurisdiction statements',E('div','news-meta',fatfHistory.length+' historical entries retained.')));
  } else if(globalTab==='sources'){
   const cols=[{label:'Source',get:r=>r.source},{label:'Organisation',get:r=>r.org},{label:'Method',get:r=>r.method},{label:'Status',get:r=>r.status},{label:'Collected',get:r=>r.total_collected},{label:'New',get:r=>r.new_records},{label:'Last success',get:r=>r.last_success||'—'},{label:'Error',get:r=>r.latest_error||'—'}];
   page.append(table('Source monitor','Collection status and errors',srcs,cols,{fields:[{key:'source',label:'Source'},{key:'status',label:'Status'},{key:'method',label:'Method'},{key:'total_collected',label:'Collected'},{key:'latest_error',label:'Error'}],file:'MYSENTRY_global_sources.csv'}));

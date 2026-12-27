@@ -58,6 +58,17 @@
     "note": "Primary SDN list only; separate alias, address and non-SDN files are not collected. Each valid download replaces the list so delisted names are removed."
   },
   {
+    "id": "ofac-recent-actions",
+    "name": "OFAC — Recent Actions",
+    "org": "US Treasury OFAC",
+    "method": "json_ofac_actions",
+    "priority": "Critical",
+    "url": "https://ofac.treasury.gov/recent-actions/index.json",
+    "tier": "Official",
+    "region": "Global",
+    "note": "Public index file behind OFAC's Recent Actions page; the page itself is rendered by JavaScript and the site RSS feed carries only program pages. Latest 120 actions per run."
+  },
+  {
     "id": "unodc-press",
     "name": "UNODC — Global Press Releases",
     "org": "United Nations Office on Drugs and Crime",

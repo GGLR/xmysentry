@@ -39,5 +39,30 @@ class OfacTests(unittest.TestCase):
             self.assertFalse((Path(folder) / 'sanctions.json').exists())
 
 
+class OfacActionsTests(unittest.TestCase):
+    source = {'id': 'ofac-recent-actions', 'name': 'OFAC Recent Actions', 'org': 'OFAC', 'method': 'json_ofac_actions',
+              'url': 'https://ofac.treasury.gov/recent-actions/index.json'}
+
+    def test_actions_become_dated_sanctions_news(self):
+        def item(title, date, url):
+            return {'title': title, 'date': date, 'url': url, 'category_label': 'Sanctions List Updates'}
+        rows = gc.parse_ofac_actions(json.dumps([
+            item('Older action', '2026-12-01', '/recent-actions/20261201/'),
+            item('Cyber-related Designations', '2026-12-15', '/recent-actions/20261215/'),
+            item('Repeated link', '2026-12-15', '/recent-actions/20261215/'),
+            item('Other site', '2026-12-16', 'https://example.test/x'),
+            item('Undated', '', '/recent-actions/undated/'),
+        ]).encode(), self.source)
+        self.assertEqual([r['headline'] for r in rows], ['Cyber-related Designations', 'Older action'])
+        self.assertEqual(rows[0]['url'], 'https://ofac.treasury.gov/recent-actions/20261215/')
+        self.assertEqual((rows[0]['published_date'], rows[0]['primary_category']), ('2026-12-15', 'Sanctions'))
+        self.assertTrue(rows[0]['cyber_relevance'] and rows[0]['aml_cft_relevance'])
+
+    def test_rejects_invalid_index(self):
+        for bad in (b'<html>', b'{}', b'[]'):
+            with self.assertRaises(gc.FetchError):
+                gc.parse_ofac_actions(bad, self.source)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -593,6 +593,38 @@ def parse_ofac_csv(blob):
     return records
 
 
+def parse_ofac_actions(blob, source, limit=MAX_ITEMS):
+    """Parse the public index file behind OFAC's Recent Actions page, newest first."""
+    try:
+        items = json.loads(blob.decode('utf-8-sig', 'replace'))
+    except ValueError as exc:
+        raise FetchError(f'Invalid OFAC actions JSON: {exc}') from None
+    if not isinstance(items, list):
+        raise FetchError('Unexpected OFAC actions format')
+    valid = [item for item in items if isinstance(item, dict) and item.get('title') and item.get('url') and date_of(item.get('date'))]
+    valid.sort(key=lambda item: date_of(item['date']), reverse=True)
+    out, seen = [], set()
+    for item in valid:
+        link = urljoin(source['url'], item['url'])
+        if not _allowed(link, source) or canonical(link) in seen:
+            continue
+        seen.add(canonical(link))
+        row = make_news(source, _strip_html(item['title']), link, date_of(item['date']), _strip_html(item.get('category_label')))
+        # Every OFAC action concerns sanctions; keep the keyword category as a tag.
+        tags = [row['primary_category'], *row['secondary_tags']]
+        row.update(
+            source_type='JSON', collection_method='JSON index', primary_category='Sanctions',
+            secondary_tags=[tag for tag in dict.fromkeys(tags) if tag not in ('Sanctions', 'General Intelligence')],
+            aml_cft_relevance=True,
+            classification_reason='OFAC Recent Actions are categorised as Sanctions; secondary tags from keyword matches.')
+        out.append(row)
+        if len(out) >= limit:
+            break
+    if not out:
+        raise FetchError('No valid OFAC actions in JSON')
+    return out
+
+
 def parse_fatf_jurisdictions(blob, source, limit=200):
     doc = Page()
     doc.feed(blob.decode('utf-8', 'replace'))
@@ -721,6 +753,8 @@ def collect_source(source):
             methods.append('XML download')
         except Exception as exc:
             errors.append(f'XML download: {type(exc).__name__}: {str(exc)[:200]}')
+    elif method == 'json_ofac_actions':
+        collect_news(source['url'], parse_ofac_actions, 'JSON index')
     elif method == 'csv_ofac':
         try:
             blob, final, _, _ = fetch(source['url'])

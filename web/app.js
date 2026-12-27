@@ -205,7 +205,7 @@ function globalPage(){
  } else if(globalTab==='coverage'){
   page.append(panel('News by region','Region counts',chartBars(countsBy(news,r=>r.region).slice(0,12))),panel('News by source','Source counts',chartBars(countsBy(news,r=>r.source).slice(0,12))),panel('Sanctions by region','Region counts',chartBars(countsBy(sanctions,r=>r.region))));
  } else if(globalTab==='method'){
-  page.append(panel('Method','Collection and classification',E('div','checklist'),checkItems(['Public RSS, Atom, XML and HTML sources only; no APIs or API keys.','Robots.txt is checked before collection; blocked sources are listed as manual references.','Records are classified with local keyword rules; uncertain items become General Intelligence.','Deduplication uses GUID, canonical URL, headline and reference number.','Sanctions XML is not replaced by empty or invalid downloads.','FATF and sanctions history are retained across runs.'])));
+  page.append(panel('Method','Collection and classification',E('div','checklist'),checkItems(['Public RSS, Atom, XML, CSV, JSON and HTML sources only; no APIs or API keys.','Robots.txt is checked before collection; blocked sources are listed as manual references.','Records are classified with local keyword rules; uncertain items become General Intelligence.','Deduplication uses GUID, canonical URL, headline and reference number.','Sanctions XML is not replaced by empty or invalid downloads.','FATF and sanctions history are retained across runs.'])));
   if(meta)page.append(panel('Dataset metadata','Last collection',E('div','news-meta','Updated: '+(meta.updated_at||'—')+' · Next refresh: '+(meta.next_refresh||'—'))));
  }
 }

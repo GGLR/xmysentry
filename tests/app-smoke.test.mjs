@@ -51,18 +51,10 @@ test('all eight routes render with retained snapshot, search, CVE evidence and s
   }
  }
  const button=text=>walk(page).find(n=>n.tagName==='button'&&n.textContent===text);
- const until=async check=>{for(let i=0;i<200&&!check();i++)await new Promise(r=>setTimeout(r,10));assert.ok(check(),'Timed out');};
- await until(()=>button('OFAC'));
- const tabs=walk(page).filter(n=>n.tagName==='button').map(n=>n.textContent);
- assert.equal(tabs.indexOf('OFAC'),tabs.indexOf('Sanctions')+1);
- assert.equal(ofacFetches,0,'OFAC list must load lazily');
- button('OFAC').onclick();await until(()=>button('Retry'));
- button('Retry').events.click();await until(()=>walk(page).some(n=>n.textContent==='DOE, John'));
- const search=walk(page).find(n=>n.tagName==='input');search.value='john doe';search.onchange();
- assert.ok(walk(page).some(n=>n.textContent==='DOE, John'));
- assert.ok(!walk(page).some(n=>n.textContent==='ACME LTD'));
- assert.equal(ofacFetches,2);
- location.hash='#malaysia';winEvents.hashchange();
+  const tabs=walk(page).filter(n=>n.tagName==='button').map(n=>n.textContent);
+  assert.ok(!tabs.includes('OFAC'),'OFAC tab should be removed');
+  assert.ok(!tabs.includes('Sanctions'),'Sanctions tab should be removed');
+  location.hash='#malaysia';winEvents.hashchange();
  const topicSelect=()=>walk(page).find(n=>n.tagName==='select');
  const total=()=>Number(walk(page).find(n=>n.className==='metric-value').textContent.replace(/,/g,''));
  const all=total(),choice=topicSelect().options.at(-1),expected=Number(choice.textContent.match(/\((\d+)\)$/)[1]);

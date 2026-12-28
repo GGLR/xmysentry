@@ -860,21 +860,21 @@ def _write(path, value):
 
 
 def _merge_news(old, new, limit=20000):
-    merged = {row['id']: row for row in old}
-    for row in new:
+    merged = {row['id']: row for row in new}
+    for row in old:
+        if row['id'] not in merged:
+            continue
         prev = merged.get(row['id'])
-        if prev and not row['published_date'] and prev.get('published_date'):
-            row = {**row, 'published_date': prev['published_date']}
-        merged[row['id']] = row
+        if prev and not prev.get('published_date') and row.get('published_date'):
+            merged[row['id']] = {**prev, 'published_date': row['published_date']}
     rows = sorted(merged.values(), key=lambda row: (row.get('published_date') or '', row.get('collected_at') or '', row.get('headline') or ''), reverse=True)
     return rows[:limit]
 
 
 def _merge_sanctions(old, new):
-    merged = {row.get('ref_number') or row['id']: row for row in old}
-    for row in new:
-        merged[row.get('ref_number') or row['id']] = row
-    return list(merged.values())
+    if not new:
+        return old
+    return list(new)
 
 
 def _merge_changes(old, new):

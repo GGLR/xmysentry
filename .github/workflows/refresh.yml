@@ -31,6 +31,7 @@ jobs:
         env:
           NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
       - name: Collect global public intelligence
+        timeout-minutes: 5
         run: python global_collector.py
         env:
           NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}

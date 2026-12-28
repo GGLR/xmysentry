@@ -208,8 +208,8 @@ function globalPage(){
  const fatf=fatfAll.filter(r=>qOk(r)&&orgOk(r)&&dateOk(r.statement_date));
  const fatfHistory=fatfHistoryAll.filter(r=>qOk(r)&&orgOk(r));
  const srcs=srcsAll.filter(r=>qOk(r)&&(!globalOrg||r.org===globalOrg||r.source===globalOrg));
- const tabs=['overview','news','sanctions','ofac','changes','coverage'];
- const labels={'overview':'Overview','news':'News','sanctions':'Sanctions','ofac':'OFAC','changes':'Sanctions changes','fatf':'FATF jurisdictions','sources':'Source monitor','coverage':'Coverage','method':'Data & method'};
+  const tabs=['overview','news','coverage'];
+  const labels={'overview':'Overview','news':'News','fatf':'FATF jurisdictions','sources':'Source monitor','coverage':'Coverage','method':'Data & method'};
  const controls=E('div','controls-row');
  const orgs=unique([...newsAll.map(r=>r.org),...srcsAll.map(r=>r.org),...srcsAll.map(r=>r.source)]).filter(Boolean).sort();
  const cats=unique(newsAll.map(r=>r.primary_category)).filter(Boolean).sort();
@@ -220,30 +220,20 @@ function globalPage(){
  page.append(bar);
  if(globalTab==='overview'){
   const countries=new Set(news.map(r=>r.country).filter(Boolean));
-  page.append(metrics([['News records',news.length,'Retained global news','teal'],['Sanctions records',sanctions.length,'UN consolidated list','rose'],['Sanctions changes',changes.length,'Detected updates','amber'],['AML/CFT relevant',news.filter(r=>r.aml_cft_relevance).length,'News records','teal'],['Cyber relevant',news.filter(r=>r.cyber_relevance).length,'News records','blue'],['Countries mentioned',countries.size,'News records','amber'],['Sources tracked',srcs.length,'Source monitor','teal'],['Manual references',srcs.filter(s=>s.status==='GREY').length,'Manual or blocked','rose']]));
+   page.append(metrics([['News records',news.length,'Retained global news','teal'],['AML/CFT relevant',news.filter(r=>r.aml_cft_relevance).length,'News records','teal'],['Cyber relevant',news.filter(r=>r.cyber_relevance).length,'News records','blue'],['Countries mentioned',countries.size,'News records','amber'],['Sources tracked',srcs.length,'Source monitor','teal'],['Manual references',srcs.filter(s=>s.status==='GREY').length,'Manual or blocked','rose']]));
   const p1=panel('News by category','Primary classification',chartBars(countsBy(news,r=>r.primary_category).slice(0,10)));
   const p2=panel('Daily publication trend','News records by publication date',activity(news));
   const p3=panel('Records by source organisation','Source org counts',chartBars(countsBy(news,r=>r.org).slice(0,8)));
   const p4=panel('AML/CFT vs cybersecurity relevance','News records',chartBars([['AML/CFT',news.filter(r=>r.aml_cft_relevance).length],['Cybersecurity',news.filter(r=>r.cyber_relevance).length],['Both',news.filter(r=>r.aml_cft_relevance&&r.cyber_relevance).length],['Neither',news.filter(r=>!r.aml_cft_relevance&&!r.cyber_relevance).length]]));
-  const p5=panel('Sanctions update trend','New, amendment and delisting changes',chartBars(countsBy(changes,r=>r.change_type)));
-  const p6=panel('Sanctions records by country','Top countries',chartBars(countsBy(sanctions,r=>r.country).slice(0,10)));
-  page.append(grid(p1,p2),grid(p3,p4),grid(p5,p6));
+   page.append(grid(p1,p2),grid(p3,p4));
  } else if(globalTab==='news'){
   const cols=[{label:'Headline',get:r=>A(r.headline,r.url,'news-title')},{label:'Date',get:r=>r.published_date||'—'},{label:'Source',get:r=>r.source},{label:'Category',get:r=>r.primary_category},{label:'Region',get:r=>r.region},{label:'AML/CFT',get:r=>r.aml_cft_relevance?'Yes':'No'},{label:'Cyber',get:r=>r.cyber_relevance?'Yes':'No'},{label:'Priority',get:r=>r.review_priority}];
   page.append(table('Global news','Public-source international intelligence',news,cols,{fields:[{key:'headline',label:'Headline'},{key:'published_date',label:'Date'},{key:'source',label:'Source'},{key:'primary_category',label:'Category'},{key:'region',label:'Region'},{key:'url',label:'URL'}],file:'MYSENTRY_global_news.csv'}));
- } else if(globalTab==='sanctions'){
-  const cols=[{label:'Reference',get:r=>r.ref_number||'—'},{label:'Name',get:r=>r.name},{label:'Type',get:r=>r.entity_type},{label:'Country',get:r=>r.country||'—'},{label:'Region',get:r=>r.region},{label:'List',get:r=>r.function||'—'}];
-  page.append(table('Sanctions records','UN consolidated list records',sanctions,cols,{fields:[{key:'ref_number',label:'Reference'},{key:'name',label:'Name'},{key:'entity_type',label:'Type'},{key:'country',label:'Country'},{key:'region',label:'Region'},{key:'url',label:'Source URL'}],file:'MYSENTRY_sanctions.csv'}));
- } else if(globalTab==='ofac'){
-   ofacTab(q.split(/\s+/).filter(Boolean),srcsAll);
-  } else if(globalTab==='changes'){
-  const cols=[{label:'Date',get:r=>r.update_date||'—'},{label:'Type',get:r=>r.change_type},{label:'Reference',get:r=>r.ref_number||'—'},{label:'Regime',get:r=>r.regime},{label:'Summary',get:r=>r.summary}];
-  page.append(table('Sanctions changes','Detected list updates',changes,cols,{fields:[{key:'update_date',label:'Date'},{key:'change_type',label:'Type'},{key:'ref_number',label:'Reference'},{key:'regime',label:'Regime'},{key:'official_url',label:'URL'}],file:'MYSENTRY_sanctions_changes.csv'}));
- } else if(globalTab==='sources'){
+  } else if(globalTab==='sources'){
   const cols=[{label:'Source',get:r=>r.source},{label:'Organisation',get:r=>r.org},{label:'Method',get:r=>r.method},{label:'Status',get:r=>r.status},{label:'Collected',get:r=>r.total_collected},{label:'New',get:r=>r.new_records},{label:'Last success',get:r=>r.last_success||'—'},{label:'Error',get:r=>r.latest_error||'—'}];
   page.append(table('Source monitor','Collection status and errors',srcs,cols,{fields:[{key:'source',label:'Source'},{key:'status',label:'Status'},{key:'method',label:'Method'},{key:'total_collected',label:'Collected'},{key:'latest_error',label:'Error'}],file:'MYSENTRY_global_sources.csv'}));
  } else if(globalTab==='coverage'){
-  page.append(panel('News by region','Region counts',chartBars(countsBy(news,r=>r.region).slice(0,12))),panel('News by source','Source counts',chartBars(countsBy(news,r=>r.source).slice(0,12))),panel('Sanctions by region','Region counts',chartBars(countsBy(sanctions,r=>r.region))));
+   page.append(panel('News by region','Region counts',chartBars(countsBy(news,r=>r.region).slice(0,12))),panel('News by source','Source counts',chartBars(countsBy(news,r=>r.source).slice(0,12))));
  } else if(globalTab==='method'){
   page.append(panel('Method','Collection and classification',E('div','checklist'),checkItems(['Public RSS, Atom, XML, CSV, JSON and HTML sources only; no APIs or API keys.','Robots.txt is checked before collection; blocked sources are listed as manual references.','Records are classified with local keyword rules; uncertain items become General Intelligence.','Deduplication uses GUID, canonical URL, headline and reference number.','Sanctions XML is not replaced by empty or invalid downloads.','FATF and sanctions history are retained across runs.'])));
   if(meta)page.append(panel('Dataset metadata','Last collection',E('div','news-meta','Updated: '+(meta.updated_at||'—')+' · Next refresh: '+(meta.next_refresh||'—'))));

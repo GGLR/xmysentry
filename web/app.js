@@ -274,7 +274,7 @@ async function load(){
  }catch(e){$('status').append(notice('Unable to reload the published snapshot. '+(ready?'The previously loaded records remain visible.':'Try Reload data again.'),'error'));if(!ready)page.replaceChildren(E('div','empty-state','Snapshot not available.'))}
  finally{$('reload').disabled=false}
 }
-const SCHEDULE_MINUTES=[3,15,38,45];
+const SCHEDULE_MINUTES=[12,46];
 function nextScheduledRun(){
   const now=new Date();
   const start=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours(),0,0,0);
@@ -287,7 +287,7 @@ function nextScheduledRun(){
 function updateSchedule(){
   const el=$('snapshot-schedule');if(!el)return;
   const next=nextScheduledRun();
-  el.textContent=next?'Scheduled hourly at :03, :15, :38 and :45 UTC · next: '+next.toLocaleString():'Scheduled hourly at :03, :15, :38 and :45 UTC';
+  el.textContent=next?'Scheduled hourly at :12 and :46 UTC · next: '+next.toLocaleString():'Scheduled hourly at :12 and :46 UTC';
 }
 updateSchedule();
 route=currentRoute();render();$('reload').onclick=load;load();

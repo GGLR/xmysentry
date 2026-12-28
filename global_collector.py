@@ -831,7 +831,7 @@ def collect_source(source):
     if total_items:
         status = 'AMBER' if errors else 'GREEN'
         note = '; '.join(errors[:2]) if errors else ''
-        monitor = dict(source_id=source['id'], source=source['name'], org=source['org'], url=source.get('url', ''), method=', '.join(sorted(set(methods))) or source['method'], priority=source.get('priority', 'High'), status=status, last_attempted=now(), last_success=now(), total_collected=total_items, new_records=total_items, duplicates_excluded=0, latest_error='; '.join(errors[:2]) or '', next_refresh='Every 3 hours', note=note)
+        monitor = dict(source_id=source['id'], source=source['name'], org=source['org'], url=source.get('url', ''), method=', '.join(sorted(set(methods))) or source['method'], priority=source.get('priority', 'High'), status=status, last_attempted=now(), last_success=now(), total_collected=total_items, new_records=total_items, duplicates_excluded=0, latest_error='; '.join(errors[:2]) or '', next_refresh='Hourly at :12 and :46 UTC', note=note)
     else:
         status = 'RED' if errors else 'AMBER'
         monitor = dict(source_id=source['id'], source=source['name'], org=source['org'], url=source.get('url', ''), method=', '.join(sorted(set(methods))) or source['method'], priority=source.get('priority', 'High'), status=status, last_attempted=now(), last_success=None, total_collected=0, new_records=0, duplicates_excluded=0, latest_error='; '.join(errors[:2]) or 'No usable records found; check markup, filters or JS rendering.', next_refresh='Every 3 hours', note='Partial collection; previous data retained.' if errors else 'No new records returned; previous data retained.')
@@ -938,8 +938,7 @@ def refresh():
             try:
                 result = future.result()
             except Exception as exc:
-                result = {'news': [], 'sanctions': [], 'changes': [], 'fatf': [], 'fatf_history': [], 'monitor': dict(source_id=source['id'], source=source['name'], org=source['org'], url=source.get('url', ''), method=source['method'], priority=source.get('priority', 'High'), status='RED', last_attempted=now(), last_success=None, total_collected=0, new_records=0, duplicates_excluded=0, latest_error=type(exc).__name__ + ': ' + str(exc)[:200], next_refresh='Every 3 hours', note='Collection failed; previous data retained.')}
-            results_by_source[source['id']] = result
+                result = {'news': [], 'sanctions': [], 'changes': [], 'fatf': [], 'fatf_history': [], 'monitor': dict(source_id=source['id'], source=source['name'], org=source['org'], url=source.get('url', ''), method=source['method'], priority=source.get('priority', 'High'), status='RED', last_attempted=now(), last_success=None, total_collected=0, new_records=0, duplicates_excluded=0, latest_error=type(exc).__name__ + ': ' + str(exc)[:200], next_refresh='Hourly at :12 and :46 UTC', note='Collection failed; previous data retained.')}            results_by_source[source['id']] = result
             all_news.extend(result.get('news', []))
             all_sanctions.extend(result.get('sanctions', []))
             all_changes.extend(result.get('changes', []))
@@ -984,7 +983,7 @@ def refresh():
     countries = {row.get('country') for row in news if row.get('country')}
     meta = {
         'updated_at': now(),
-        'next_refresh': 'Hourly at :03, :15, :38, :45 UTC via cron-job.org',
+        'next_refresh': 'Hourly at :12 and :46 UTC via cron-job.org',
         'counts': {
             'news_total': len(news),
             'today': sum(1 for row in news if row.get('published_date') == today),

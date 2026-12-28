@@ -931,9 +931,10 @@ def refresh():
     sources = SOURCES or json.loads(CONFIG_PATH.read_text(encoding='utf-8'))
     all_news, all_sanctions, all_changes, all_fatf, monitors = [], [], [], [], []
     results_by_source = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-        futures = {pool.submit(collect_source, source): source for source in sources}
-        for future in concurrent.futures.as_completed(futures):
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=6)
+    futures = {pool.submit(collect_source, source): source for source in sources}
+    try:
+        for future in concurrent.futures.as_completed(futures, timeout=120):
             source = futures[future]
             try:
                 result = future.result(timeout=30)
@@ -946,6 +947,10 @@ def refresh():
             all_fatf.extend(result.get('fatf', []))
             monitors.append(result.get('monitor'))
             print(f"{source['name']}: {result.get('monitor', {}).get('status', 'RED')}", flush=True)
+    except Exception:
+        pass
+    finally:
+        pool.shutdown(wait=False)
 
     news = _merge_news(previous_news, all_news)
     sanctions = _merge_sanctions(previous_sanctions, all_sanctions) if all_sanctions else previous_sanctions

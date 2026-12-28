@@ -23,9 +23,12 @@ def _connect():
 
 def _exec_many(conn, sql, rows, cols):
     cur = conn.cursor()
-    params = [[row.get(c) for c in cols] for row in rows]
-    cur.executemany(sql, params)
-    conn.commit()
+    batch_size = 500
+    for i in range(0, len(rows), batch_size):
+        batch = rows[i:i + batch_size]
+        params = [[row.get(c) for c in cols] for row in batch]
+        cur.executemany(sql, params)
+        conn.commit()
 
 
 # ---- News ----

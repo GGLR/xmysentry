@@ -745,6 +745,17 @@ def collect_source(source):
         try:
             blob, final, _, _ = fetch(url)
             rows = parser(blob, source, final) if parser is parse_html_listing else parser(blob, source)
+            # Filter: only keep cyber or AML/CFT relevant news for sources with filter_topics
+            filter_topics = source.get('filter_topics')
+            if filter_topics:
+                kept = []
+                for row in rows:
+                    if 'cyber' in filter_topics and row.get('cyber_relevance'):
+                        kept.append(row)
+                    elif 'aml_cft' in filter_topics and row.get('aml_cft_relevance'):
+                        kept.append(row)
+                rows = kept
+                print(f'{source["name"]}: filtered {len(rows)} cyber/AML-CFT articles from RSS', flush=True)
             news.extend(rows)
             methods.append(method_name)
             return bool(rows)

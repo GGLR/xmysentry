@@ -153,6 +153,18 @@
     "note": "Public RSS feed of incident responses and organisation news; the feed carries the latest 10 items and older items are retained once collected."
   },
   {
+    "id": "cna",
+    "name": "Channel News Asia",
+    "org": "Channel News Asia",
+    "method": "rss",
+    "priority": "High",
+    "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed",
+    "tier": "Media",
+    "region": "Asia",
+    "filter_topics": ["cyber", "aml_cft"],
+    "note": "Public RSS feed of Channel News Asia articles; robots.txt permits RSS feeds (crawl-delay 10s). Only cyber and AML/CFT articles are collected."
+  },
+  {
     "id": "un-ga",
     "name": "UN General Assembly",
     "org": "United Nations",

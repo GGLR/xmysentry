@@ -282,7 +282,7 @@ function nextScheduledRun(){
     const cand=new Date(start+minute*60000);
     if(cand.getTime()>now.getTime())return cand;
   }
-  return new Date(start+24*3600000+SCHEDULE_MINUTES[0]*60000);
+  return new Date(start+3600000+SCHEDULE_MINUTES[0]*60000);
 }
 function updateSchedule(){
   const el=$('snapshot-schedule');if(!el)return;

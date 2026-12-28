@@ -1,7 +1,7 @@
 [
   {
     "id": "un-peace",
-    "name": "UN News — Peace and Security",
+    "name": "UN News â€” Peace and Security",
     "org": "United Nations",
     "method": "rss",
     "priority": "High",
@@ -12,7 +12,7 @@
   },
   {
     "id": "un-all",
-    "name": "UN News — All News",
+    "name": "UN News â€” All News",
     "org": "United Nations",
     "method": "rss",
     "priority": "High",
@@ -23,7 +23,7 @@
   },
   {
     "id": "unsc-updates",
-    "name": "UN Security Council — Sanctions Updates",
+    "name": "UN Security Council â€” Sanctions Updates",
     "org": "United Nations Security Council",
     "method": "rss_html_table",
     "priority": "Critical",
@@ -35,42 +35,8 @@
     "manual": true
   },
   {
-    "id": "un-sanctions-xml",
-    "name": "UN Consolidated Sanctions List",
-    "org": "United Nations Security Council",
-    "method": "xml_sanctions",
-    "priority": "Critical",
-    "url": "https://scsanctions.un.org/resources/xml/en/consolidated.xml",
-    "url2": "https://main.un.org/securitycouncil/en/content/un-sc-consolidated-list",
-    "tier": "Official",
-    "region": "Global",
-    "note": "Parse individual/entity listings. Diff by permanent reference number. Never replace a valid dataset with empty/invalid XML."
-  },
-  {
-    "id": "ofac-sdn",
-    "name": "OFAC Specially Designated Nationals List",
-    "org": "US Treasury OFAC",
-    "method": "csv_ofac",
-    "priority": "Critical",
-    "url": "https://www.treasury.gov/ofac/downloads/sdn.csv",
-    "tier": "Official",
-    "region": "Global",
-    "note": "Primary SDN list only; separate alias, address and non-SDN files are not collected. Each valid download replaces the list so delisted names are removed."
-  },
-  {
-    "id": "ofac-recent-actions",
-    "name": "OFAC — Recent Actions",
-    "org": "US Treasury OFAC",
-    "method": "json_ofac_actions",
-    "priority": "Critical",
-    "url": "https://ofac.treasury.gov/recent-actions/index.json",
-    "tier": "Official",
-    "region": "Global",
-    "note": "Public index file behind OFAC's Recent Actions page; the page itself is rendered by JavaScript and the site RSS feed carries only program pages. Latest 120 actions per run."
-  },
-  {
     "id": "unodc-press",
-    "name": "UNODC — Global Press Releases",
+    "name": "UNODC â€” Global Press Releases",
     "org": "United Nations Office on Drugs and Crime",
     "method": "rss_html",
     "priority": "High",
@@ -82,7 +48,7 @@
   },
   {
     "id": "unodc-roseap",
-    "name": "UNODC — Southeast Asia and the Pacific",
+    "name": "UNODC â€” Southeast Asia and the Pacific",
     "org": "UNODC Regional Office",
     "method": "html",
     "priority": "High",
@@ -93,7 +59,7 @@
   },
   {
     "id": "interpol",
-    "name": "INTERPOL — News and Events",
+    "name": "INTERPOL â€” News and Events",
     "org": "International Criminal Police Organization",
     "method": "html",
     "priority": "High",
@@ -108,7 +74,7 @@
   },
   {
     "id": "europol-news",
-    "name": "EUROPOL — Newsroom",
+    "name": "EUROPOL â€” Newsroom",
     "org": "European Union Agency for Law Enforcement Cooperation",
     "method": "html",
     "priority": "High",
@@ -120,7 +86,7 @@
   },
   {
     "id": "europol-publications",
-    "name": "EUROPOL — Publications and Reports",
+    "name": "EUROPOL â€” Publications and Reports",
     "org": "Europol",
     "method": "html",
     "priority": "High",
@@ -132,7 +98,7 @@
   },
   {
     "id": "gnet-insights",
-    "name": "GNET — Insights",
+    "name": "GNET â€” Insights",
     "org": "Global Network on Extremism and Technology",
     "method": "rss",
     "priority": "High",
@@ -143,7 +109,7 @@
   },
   {
     "id": "gifct-news",
-    "name": "GIFCT — News",
+    "name": "GIFCT â€” News",
     "org": "Global Internet Forum to Counter Terrorism",
     "method": "rss",
     "priority": "High",
@@ -161,7 +127,10 @@
     "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed",
     "tier": "Media",
     "region": "Asia",
-    "filter_topics": ["cyber", "aml_cft"],
+    "filter_topics": [
+      "cyber",
+      "aml_cft"
+    ],
     "note": "Public RSS feed of Channel News Asia articles; robots.txt permits RSS feeds (crawl-delay 10s). Only cyber and AML/CFT articles are collected."
   },
   {

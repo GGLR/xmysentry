@@ -2,7 +2,6 @@ name: Refresh MYSENTRY public intelligence
 on:
   schedule:
     - cron: '12,46 * * * *'
-    - cron: '15,45 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -21,14 +20,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
       - name: Test collector and dashboard
         run: |
           python -m unittest discover -s tests -v
           npm test
       - name: Collect public web sources
         run: python collector.py
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
       - name: Collect global public intelligence
         run: python global_collector.py
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
       - name: Validate Vercel build
         run: npm run build
       - name: Commit snapshot

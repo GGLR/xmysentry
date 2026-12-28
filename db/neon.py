@@ -17,6 +17,7 @@ def _connect():
         port=p.port or 5432,
         database=p.path.lstrip('/'),
         ssl_context=ssl.create_default_context(),
+        timeout=30,
     )
 
 

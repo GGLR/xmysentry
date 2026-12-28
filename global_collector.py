@@ -936,7 +936,7 @@ def refresh():
         for future in concurrent.futures.as_completed(futures):
             source = futures[future]
             try:
-                result = future.result()
+                result = future.result(timeout=30)
             except Exception as exc:
                 result = {'news': [], 'sanctions': [], 'changes': [], 'fatf': [], 'fatf_history': [], 'monitor': dict(source_id=source['id'], source=source['name'], org=source['org'], url=source.get('url', ''), method=source['method'], priority=source.get('priority', 'High'), status='RED', last_attempted=now(), last_success=None, total_collected=0, new_records=0, duplicates_excluded=0, latest_error=type(exc).__name__ + ': ' + str(exc)[:200], next_refresh='Hourly at :12 and :46 UTC', note='Collection failed; previous data retained.')}
             results_by_source[source['id']] = result

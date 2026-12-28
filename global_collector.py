@@ -1009,19 +1009,29 @@ def refresh():
         'notes': 'Public-source collection only; no APIs or API keys. Unknown publication dates remain unknown. Country mention counts are not country risk ratings.',
     }
     if NEON_AVAILABLE:
-        try:
-            upsert_news(news)
-            if all_sanctions or sanctions:
-                upsert_sanctions(sanctions)
-            if ofac:
-                upsert_ofac(ofac)
-            if all_fatf or previous_fatf_current or previous_fatf_history:
-                upsert_fatf(fatf_current)
-            upsert_monitor(monitor_rows)
-            upsert_meta(meta)
-            print('Neon DB: upserted news=%d sanctions=%d ofac=%d sources=%d' % (len(news), len(sanctions), len(ofac), len(monitor_rows)), flush=True)
-        except Exception as exc:
-            print('Neon DB upsert failed: %s' % str(exc)[:200], flush=True)
+        import threading
+        upsert_error = [None]
+        def _do_upsert():
+            try:
+                upsert_news(news)
+                if all_sanctions or sanctions:
+                    upsert_sanctions(sanctions)
+                if ofac:
+                    upsert_ofac(ofac)
+                if all_fatf or previous_fatf_current or previous_fatf_history:
+                    upsert_fatf(fatf_current)
+                upsert_monitor(monitor_rows)
+                upsert_meta(meta)
+                print('Neon DB: upserted news=%d sanctions=%d ofac=%d sources=%d' % (len(news), len(sanctions), len(ofac), len(monitor_rows)), flush=True)
+            except Exception as exc:
+                upsert_error[0] = str(exc)[:200]
+        t = threading.Thread(target=_do_upsert, daemon=True)
+        t.start()
+        t.join(timeout=120)
+        if t.is_alive():
+            print('Neon DB upsert timed out after 120s', flush=True)
+        elif upsert_error[0]:
+            print('Neon DB upsert failed: %s' % upsert_error[0], flush=True)
     _write(OUT / 'meta.json', meta)
     return meta
 
